@@ -179,15 +179,10 @@ strong { color:var(--text-primary); font-weight:600; }
     position:relative; min-height:100svh; display:flex; align-items:center; justify-content:center;
     text-align:center; padding:120px clamp(16px,4vw,40px) 100px; overflow:hidden;
 }
-#flow-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.hero::after {
-    content:''; position:absolute; inset:0; pointer-events:none;
-    background:
-        radial-gradient(ellipse 80% 60% at 50% 50%, transparent 25%, var(--bg-primary) 100%),
-        linear-gradient(to bottom, var(--bg-primary) 0%, transparent 18%, transparent 82%, var(--bg-primary) 100%);
-}
+#flow-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+.hero::after { display:none; } /* Sin velo/overlay: el hero usa fondo sólido (#0a0a0a) y las partículas se ven directas */
 .hero-content {
-    position:relative; z-index:2; max-width:840px;
+    position:relative; z-index:3; max-width:840px;
     display:flex; flex-direction:column; align-items:center; gap:28px;
 }
 .hero h1 { max-width:16ch; }
@@ -347,9 +342,8 @@ strong { color:var(--text-primary); font-weight:600; }
     -webkit-mask:linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     mask:linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
-.testimonial-track { display:flex; gap:24px; width:max-content; animation:marquee 36s linear infinite; }
-.carousel-container:hover .testimonial-track { animation-play-state:paused; }
-@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.testimonial-track { display:flex; gap:24px; width:max-content; }
+/* marquee retirado del index (ahora carrusel .wa-* con scroll-snap) */
 .whatsapp-card {
     background:#111b21; border-radius:10px; padding:20px 20px 14px;
     min-width:320px; max-width:360px; border:1px solid rgba(255,255,255,.06);
@@ -359,6 +353,68 @@ strong { color:var(--text-primary); font-weight:600; }
 .whatsapp-card:hover { transform:translateY(-5px); }
 .chat-bubble p { font-size:.9rem; line-height:1.62; color:#d9fdd3; margin:0 0 10px; }
 .chat-time { font-size:.7rem; color:#8696a0; float:right; margin-left:8px; }
+
+/* --- 14b. TESTIMONIOS — wa-carousel (scroll-snap manual, compartido) --- */
+.wa-carousel {
+    overflow-x: auto; overflow-y: hidden;
+        padding: 8px 5vw 32px;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; -ms-overflow-style: none;
+    -webkit-mask: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    mask: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+.wa-carousel::-webkit-scrollbar { display: none; }
+.wa-track {
+    display: flex; gap: 16px; width: max-content; margin: 0 auto;
+}
+.wa-card {
+    flex: 0 0 auto; width: 290px; scroll-snap-align: center;
+    display: flex; flex-direction: column; padding: 18px;
+    border-radius: 12px; background: rgba(255,255,255,0.022);
+    border: 0.5px solid rgba(196,160,67,0.14);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    transition: transform .3s var(--ease-out), border-color .3s;
+}
+.wa-card:hover { transform: translateY(-4px); border-color: rgba(196,160,67,0.30); }
+.wa-head {
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 10px; margin-bottom: 14px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.06);
+}
+.wa-avatar {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1.15rem;
+    color: var(--text-accent); background: var(--accent-gold-dim);
+    border: 0.5px solid rgba(196,160,67,0.28);
+}
+.wa-name {
+    font-family: var(--font-body); font-size: 0.82rem; font-weight: 500;
+    color: var(--text-primary); letter-spacing: 0.01em;
+}
+.wa-body { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.wa-bubble {
+    align-self: flex-start; max-width: 92%;
+    padding: 10px 14px; background: rgba(255,255,255,0.05);
+    border-radius: 8px; border-bottom-left-radius: 4px;
+    font-family: var(--font-body); font-size: 0.85rem; line-height: 1.55;
+    color: var(--text-secondary); margin: 0;
+}
+.wa-time-inline {
+    float: right; margin-left: 12px; margin-top: 4px;
+    font-size: 0.68rem; color: var(--text-muted); opacity: 0.75;
+    font-family: var(--font-body); letter-spacing: 0.02em;
+}
+/* Móvil — padding lateral reducido para que la 2ª tarjeta ASOME (peek) */
+@media (max-width: 768px) {
+        .wa-carousel { padding: 8px 24px 28px; }
+    .wa-card { width: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wa-carousel { scroll-behavior: auto; }
+    .wa-card { transition: none; }
+}
 
 /* --- 16. PROCESS STEPS (LA-CALMA) --- */
 .process-zigzag { max-width:760px; margin:0 auto; position:relative; }
@@ -412,8 +468,12 @@ strong { color:var(--text-primary); font-weight:600; }
     cursor:pointer; transition:border-color .25s,background .25s;
 }
 .quiz-item:hover { border-color:var(--border-accent); background:rgba(196,160,67,.03); }
-.quiz-checkbox { position:absolute; opacity:0; width:0; height:0; }
+/* 1px (no 0): algunos navegadores ignoran el click en inputs sin área */
+.quiz-checkbox { position:absolute; opacity:0; width:1px; height:1px; }
+/* La casilla va ANCLADA a la primera línea del texto (align-self:start),
+   así en textos de 4-5 líneas el check no "flota" a media altura. */
 .checkmark {
+    align-self:flex-start;
     flex-shrink:0; width:22px; height:22px; border:1.5px solid var(--text-muted);
     border-radius:5px; display:flex; align-items:center; justify-content:center; transition:all .2s; margin-top:1px;
 }
@@ -425,6 +485,24 @@ strong { color:var(--text-primary); font-weight:600; }
 .quiz-checkbox:checked ~ .checkmark::after { display:block; }
 .quiz-item:has(.quiz-checkbox:checked) { border-color:var(--border-accent); background:rgba(196,160,67,.05); }
 .question-text { font-size:var(--text-sm); color:var(--text-secondary); line-height:1.72; }
+/* =========================================================================
+   ACCESIBILIDAD DEL «ESPEJO» — hallazgo crítico
+   Antes: la casilla era un fantasma y el hover era el único feedback, así que
+   en móvil (sin hover) no había ninguna confirmación visible del toque, y con
+   teclado no existía foco. Ahora: foco real + feedback en :active.
+   ========================================================================= */
+.quiz-container .quiz-item:focus-within {
+    border-color:var(--border-accent);
+    background:rgba(196,160,67,.03);
+    box-shadow:0 0 0 2px rgba(196,160,67,.22);
+}
+.quiz-container .quiz-checkbox:focus-visible ~ .checkmark {
+    border-color:var(--text-accent);
+    box-shadow:0 0 0 3px rgba(196,160,67,.25);
+}
+.quiz-container .quiz-item:active { background:rgba(196,160,67,.07); }
+.quiz-item .checkmark { transition:background .2s, border-color .2s, transform .18s var(--ease-out); }
+.quiz-checkbox:checked ~ .checkmark { transform:translateY(0); }
 
 /* --- 19. SCIENCE --- */
 .science-layout { display:grid; grid-template-columns:1.4fr 1fr; gap:80px; align-items:center; max-width:960px; margin:0 auto; }
@@ -496,6 +574,23 @@ strong { color:var(--text-primary); font-weight:600; }
     letter-spacing:.08em;
     text-transform:uppercase;
     color:var(--text-muted);
+}
+
+/* Payment badges (Visa / Mastercard) — sin fondo, integrados al dark theme */
+.pay-badge {
+    display:inline-block;
+    height:20px;
+    width:auto;
+    flex-shrink:0;
+    vertical-align:middle;
+}
+/* Visa wordmark en blanco — nítido sobre fondo oscuro */
+.pay-badge[aria-label="Visa"] {
+    color:#f4f4f4;
+}
+/* Mastercard: círculos a color, ligeramente más bajos para alinear ópticamente */
+.pay-badge[aria-label="Mastercard"] {
+    height:22px;
 }
 
 /* --- 21. FILTRO --- */
@@ -779,4 +874,514 @@ strong { color:var(--text-primary); font-weight:600; }
     .whatsapp-card { min-width:280px; }
     .pilar-item { grid-template-columns:1fr; }
     .pilar-icon-wrap { display:none; }
+}
+
+/* =========================================================================
+   HOME (index) - estilos exclusivos migrados desde <style> inline
+   Iconos SVG · animacion de hero · autoridad/proof · espejo · patron · proof
+   ========================================================================= */
+
+/* Iconos SVG inline (sustituyen Font Awesome) - heredan color y tamano como icon-font */
+.fa-svg { display:inline-block; vertical-align:-0.125em; flex-shrink:0; }
+.fa-svg--right { margin-left:auto; }
+
+/* HERO ENTRANCE - animacion CSS (sustituye GSAP)
+   ease power3.out ~ cubic-bezier(.215,.61,.355,1)
+   Delays acumulados: h1 .3s · subtitle .8s · cta 1.2s · scroll-hint 1.7s */
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translate3d(0, var(--from-y, 0px), 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes heroFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+.hero h1 {
+    --from-y: 44px;
+    animation: heroFadeUp 1.0s cubic-bezier(.215,.61,.355,1) .3s backwards;
+    will-change: opacity, transform;
+}
+.hero .subtitle {
+    --from-y: 28px;
+    animation: heroFadeUp .8s cubic-bezier(.215,.61,.355,1) .8s backwards;
+    will-change: opacity, transform;
+}
+.hero .cta-button {
+    --from-y: 20px;
+    animation: heroFadeUp .7s cubic-bezier(.215,.61,.355,1) 1.2s backwards;
+    will-change: opacity, transform;
+}
+.hero-scroll-hint {
+    animation: heroFadeIn 1s ease-out 1.7s backwards;
+    will-change: opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero h1, .hero .subtitle, .hero .cta-button, .hero-scroll-hint {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* Hero - fondo solido, sin gradiente (elimina banding) */
+.hero {
+    background: #0a0a0a;
+    position: relative;
+}
+
+/* Autoridad bajo CTA del hero */
+.hero .hero__authority {
+    margin: 32px 0 0 0;
+    font-size: 1.05rem;
+    color: #c4a043;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-align: center;
+    font-family: var(--font-body);
+    line-height: 1.5;
+}
+
+/* Cita delgada bajo autoridad */
+.hero .hero__proof {
+    margin: 44px auto 0 auto;
+    max-width: 620px;
+    padding: 0 20px;
+    border: none;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    color: #f1efe9;
+    line-height: 1.45;
+    font-weight: 300;
+}
+.hero .hero__proof .proof-line { display: block; }
+.hero .hero__proof cite {
+    display: block;
+    margin-top: 16px;
+    font-style: normal;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #c4a043;
+    font-weight: 500;
+}
+.hero .hero__proof cite::before { content: '\2014 '; opacity: 0.7; }
+
+/* Hero en movil - compactacion vertical + respiro lateral */
+@media (max-width: 768px) {
+    .hero .hero__authority {
+        margin: 24px 0 0 0;
+        font-size: 0.9rem;
+        letter-spacing: 0.14em;
+    }
+    .hero .hero__proof {
+        margin: 32px auto 0 auto;
+        padding: 0 24px;
+    }
+}
+
+/* =========================================================================
+   LANDINGS DE PROGRAMA — MICRO-PRUEBA BAJO EL CTA DEL HERO
+   Antes era un <span> con estilos inline: too muted y sin peso. Ahora es el
+   último objeto de la cadena de confianza antes del scroll. Orden = cómo lee
+   el cerebro: cuándo (urgencia real) → cómo (formato) → riesgo cero (garantía).
+   ========================================================================= */
+.hero .hero-microproof {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-align: center;
+}
+/* Separadores tipográficos: puro CSS, sin caracteres extra en el HTML */
+.hero .hero-microproof::before,
+.hero .hero-microproof::after { content: none; }
+
+@media (max-width: 768px) {
+    .hero .hero-microproof {
+        font-size: 0.76rem;
+        margin-top: 14px;
+    }
+}
+
+/* CTA discreto del metodo (enlace de texto, no boton) */
+.link-quiet {
+    display: inline-block;
+    margin-top: 28px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s;
+}
+.link-quiet:hover { color: var(--text-accent); }
+
+/* =========================================================================
+   HERO — CTA PRINCIPAL (rama única)
+   El hero conduce a la selección de programa. La vía privada ya no se
+   presenta aquí: se ofrece en #seleccion-realidad, sin competir con el CTA.
+   Sin hover obligatorio, feedback en :active.
+   ========================================================================= */
+.hero-path-primary { width: auto; }
+.hero-path-primary:active { transform: translateY(-1px); }
+
+/* =========================================================================
+   ESPEJO — RESULTADO VISIBLE (cierre sensorial del autorreconocimiento)
+   ========================================================================= */
+.espejo-result {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 22px 22px;
+    text-align: center;
+    border-top: 1px solid rgba(196,160,67,.22);
+    border-bottom: 1px solid rgba(196,160,67,.22);
+    background: linear-gradient(180deg, rgba(196,160,67,.05), transparent);
+    animation: espejoReveal .5s var(--ease-out) both;
+}
+.espejo-result[hidden] { display: none; }
+
+.espejo-result__count {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin: 0 0 12px;
+}
+.espejo-result__count #espejo-count {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    vertical-align: -0.06em;
+}
+.espejo-result__text {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin: 0;
+    max-width: 46ch;
+    margin-inline: auto;
+}
+@keyframes espejoReveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Vía privada dentro del modal del espejo */
+.espejo-modal__private {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(196,160,67,.30);
+    background: rgba(196,160,67,.05);
+    text-decoration: none;
+    transition: border-color .25s, background .25s;
+}
+.espejo-modal__private-eyebrow {
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+    opacity: .85;
+}
+.espejo-modal__private-text {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.espejo-modal__private:hover {
+    border-color: var(--text-accent);
+    background: rgba(196,160,67,.09);
+}
+.espejo-modal__private:active { background: rgba(196,160,67,.14); }
+
+@media (prefers-reduced-motion: reduce) {
+    .espejo-result { animation: none; }
+    .espejo-modal__private { transition: none; }
+}
+
+/* Seccion Espejo - autorreconocimiento */
+.espejo-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    text-align: center;
+}
+.espejo-item {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+    margin: 0;
+}
+
+/* Seccion Patron - respiracion y jerarquia interna */
+.pattern-shift {
+    max-width: 720px;
+    margin: clamp(40px, 6vw, 64px) auto 0 auto;
+    padding-top: clamp(36px, 5vw, 52px);
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+.pattern-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin: 0 auto clamp(20px, 3vw, 30px) auto;
+}
+@media (max-width: 768px) {
+    .espejo-item { font-size: 1.1rem; }
+    .espejo-list { gap: 20px; }
+    .pattern-shift { margin-top: 36px; padding-top: 32px; }
+    .pattern-heading { font-size: 1.25rem; }
+}
+
+/* Prueba social bajo service-cards */
+.service-card .service-proof {
+    flex: none;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0;
+}
+
+/* =========================================================================
+   FICHA DEL PROGRAMA (service-cards: La Calma / Pareja Ideal)
+   Cuatro datos que el cerebro necesita para decidir sin abrir la landing:
+   cuándo empieza, formato, acompañamiento y riesgo cero.
+   La fecha se sincroniza desde CONFIG_FECHAS de cada landing
+   (js/programa-ficha.js). Sin urgencia fabricada: solo información.
+   ========================================================================= */
+.service-ficha {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.service-ficha__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+.service-ficha__icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--text-accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .9;
+}
+/* Fecha: el dato protagonista de la ficha */
+.service-ficha__item--fecha {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(196, 160, 67, .22);
+}
+.service-ficha__item--fecha .service-ficha__label {
+    font-size: var(--text-xs);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.service-ficha__value {
+    margin-left: auto;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--text-accent);
+    letter-spacing: .01em;
+    text-align: right;
+}
+.service-card:hover .service-ficha__value { color: var(--gold-3); }
+
+@media (max-width: 480px) {
+    .service-ficha__item { font-size: .84rem; }
+    .service-ficha__value { font-size: 1.05rem; }
+}
+
+
+/* =========================================================================
+   POPUP ESPEJO — «Lo que no cuentas en voz alta»
+   Overlay real (fixed) disparado al iniciar la salida de #espejo.
+   Sobrio, dorado, sin ruido. Respeta prefers-reduced-motion.
+   ========================================================================= */
+html.espejo-locked { overflow: hidden; }
+
+.espejo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 5vw, 48px);
+    opacity: 0;
+    transition: opacity .28s ease;
+}
+.espejo-modal[hidden] { display: none; }
+.espejo-modal.is-open { opacity: 1; }
+
+.espejo-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 6, 6, 0.76);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.espejo-modal__panel {
+    position: relative;
+    width: min(520px, 100%);
+    max-height: calc(100svh - 2 * clamp(16px, 5vw, 48px));
+    overflow-y: auto;
+    padding: clamp(32px, 5vw, 46px) clamp(22px, 4vw, 40px) clamp(26px, 4vw, 36px);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(196, 160, 67, 0.12);
+        text-align: center;
+    transform: translateY(10px) scale(0.99);
+    opacity: 0;
+    transition: transform .42s var(--ease-out), opacity .42s var(--ease-out);
+}
+.espejo-modal.is-open .espejo-modal__panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* Contenido escalonado — entrada serena, sin sensación de "banner que salta" */
+.espejo-modal__bar,
+.espejo-modal__title,
+.espejo-modal__text,
+.espejo-modal__actions {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .38s ease, transform .38s var(--ease-out);
+}
+.espejo-modal.is-open .espejo-modal__bar      { opacity: 1; transform: none; transition-delay: .06s; }
+.espejo-modal.is-open .espejo-modal__title    { opacity: 1; transform: none; transition-delay: .12s; }
+.espejo-modal.is-open .espejo-modal__text     { opacity: 1; transform: none; transition-delay: .18s; }
+.espejo-modal.is-open .espejo-modal__actions  { opacity: 1; transform: none; transition-delay: .24s; }
+
+.espejo-modal__bar {
+    width: 56px;
+    height: 3px;
+    margin: 0 auto clamp(20px, 3vw, 28px);
+    border-radius: 2px;
+    background: var(--gold-gradient-1);
+}
+
+.espejo-modal__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin: 0 0 16px;
+}
+
+.espejo-modal__text {
+    font-size: var(--text-sm);
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin: 0 0 clamp(24px, 4vw, 32px);
+}
+
+.espejo-modal__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.espejo-modal__actions .cta-button { width: 100%; }
+
+.espejo-modal__dismiss {
+    background: none;
+    border: none;
+    padding: 6px 10px;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color .2s;
+}
+.espejo-modal__dismiss:hover { color: var(--text-secondary); }
+
+.espejo-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color .2s, background .2s;
+}
+.espejo-modal__close:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .espejo-modal,
+    .espejo-modal__panel,
+    .espejo-modal__bar,
+    .espejo-modal__title,
+    .espejo-modal__text,
+    .espejo-modal__actions { transition: none; }
+    .espejo-modal__panel,
+    .espejo-modal__bar,
+    .espejo-modal__title,
+    .espejo-modal__text,
+    .espejo-modal__actions { transform: none; opacity: 1; }
 }

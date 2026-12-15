@@ -18,16 +18,14 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@400;500;600;700&display=swap">
+    </noscript>
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-
-    <!-- Design System compartido -->
+        <!-- Design System compartido -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/inversion.css">
 
     <style>
         /* ==========================================================================
@@ -617,12 +615,12 @@
                 <ul id="nav-list">
                     <li class="nav-dropdown" id="nav-programas">
                         <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                            Programas <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            Programas <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                         </button>
                         <div class="dropdown-menu" role="menu" aria-label="Programas">
-                            <a href="la-calma-de-mama.html" role="menuitem">La Calma de Mamá <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            <a href="pareja-ideal.html" role="menuitem">Pareja Ideal <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            <a href="mentoria.html" role="menuitem">Mentoría <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="la-calma-de-mama.html" role="menuitem">La Calma de Mamá <svg class="fa-svg fa-svg--right" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                            <a href="pareja-ideal.html" role="menuitem">Pareja Ideal <svg class="fa-svg fa-svg--right" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                            <a href="mentoria.html" role="menuitem">Mentoría <svg class="fa-svg fa-svg--right" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                         </div>
                     </li>
                     <li><a href="index.html#contacto">Contacto</a></li>
@@ -642,11 +640,13 @@
         <section class="hero">
             <canvas id="flow-canvas" aria-hidden="true"></canvas>
             <div class="hero-content">
-                <h1>El amor no es algo que se busca;<br><em>se sintoniza.</em></h1>
-                <p class="subtitle">Buscar el amor solo te hace más consciente de su falta. Deja de vivir desde la carencia y comienza a sintonizar la experiencia que te corresponde y siempre has anhelado. A través de la Neuro-Alineación, reprogramas la instrucción mental que hoy determina quién entra y quién se queda en tu vida.</p>
-                <a href="#detalles" class="cta-button">Asegurar mi lugar en el entrenamiento</a>
-            </div>
-            <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
+                <h1>Tu cerebro está programado para elegir lo "familiar",<br><em>no el amor.</em></h1>
+                <p class="subtitle">Rompe la adicción invisible a los patrones de pareja que hoy te lastiman. Tu mente busca lo que conoce, no lo que te hace bien.
+                A través de la Neuro-Alineación, reprogramas la instrucción mental subconsciente para transformar quién entra y se queda en tu vida.</p>
+                <a href="#detalles" class="cta-button">Asegurar mi lugar</a>
+                <p class="hero-microproof" id="hero-microproof">Próximo inicio: martes 8 de dic. · 4 clases en vivo por Zoom · Garantía 100%</p>
+              </div>
+                <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
         </section>
 
         <!-- =================================================================
@@ -673,37 +673,137 @@
             <div class="container">
                 <div class="section-title reveal">
                     <h2>Identifica tu programación actual</h2>
-                    <p class="section-subtitle">Si respondes "SÍ" a más de una de estas preguntas, tu sistema está operando desde un patrón que ya puede ser reescrito:</p>
+                    <p class="section-subtitle">Si respondes "SÍ" a más de una de estas preguntas, tu mente subconsciente está atrapada en el bucle de la familiaridad dañina y tu instrucción debe ser reescrita:</p>
                 </div>
                 <div class="quiz-container">
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Observas que, aunque cambies de pareja, las dinámicas de vacío, falta de compromiso o incertidumbre terminan siendo las mismas?</span>
+                        <span class="question-text">
+                            <strong>Por más que cambio de pareja o de estrategia, las dinámicas se repiten idénticas. </strong>
+                            Vacío, falta de compromiso, indiferencia o incertidumbre; siento que estoy atrapada en una maldición donde los actores cambian pero el guion de dolor es siempre el mismo.
+                        </span>
                     </label>
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Sientes que el amor es algo que "te sucede" o "te falta", en lugar de algo que tú seleccionas y diriges conscientemente?</span>
+                        <span class="question-text">
+                            <strong>Siento que el amor es algo que simplemente "me sucede" o "me falta".</strong>
+                            Como si dependiera de la suerte o de encontrar a alguien milagrosamente diferente, en lugar de ser algo que yo misma selecciono y sostengo inconscientemente.
+                        </span>
                     </label>
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Te has descubierto aceptando situaciones que no deseas, simplemente porque tu sistema nervioso se ha habituado a la falta de sintonía?</span>
+                        <span class="question-text">
+                            <strong>Me descubro a mí misma aceptando migajas y situaciones que en el fondo rechazo.</strong>
+                            Mi cuerpo y mi sistema nervioso se han habituado tanto al conflicto y al desamor que ya ni siquiera sé poner un límite firme.
+                        </span>
                     </label>
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Sientes que has hecho "el trabajo interno", pero tu realidad física sigue sin mostrarte una correspondencia que esté a tu altura?</span>
+                        <span class="question-text">
+                            <strong>Siento que he hecho "todo el trabajo interno", tomado terapia y leído de todo.</strong>
+                            Pero mi realidad amorosa sigue sin mostrarme un hombre o una relación a la altura de lo que sé que merezco; sigo sintiendo el mismo vacío en la cama y en el alma.
+                                                </span>
                     </label>
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Te da miedo que tu tiempo y energía se sigan agotando en ciclos que ya sabes cómo terminan, pero no sabes cómo dejar de seleccionar?</span>
+                        <span class="question-text">
+                            <strong>Me aterra que mi tiempo, mi juventud y mi energía se sigan agotando</strong>
+                            en ciclos afectivos que ya sé exactamente cómo terminan, con la misma desilusión, pero sin saber cómo romper este ciclo de una vez por todas.
+                        </span>
                     </label>
                 </div>
-                <div class="text-center reveal" style="margin-top:3rem;">
-                    <a href="#detalles" class="cta-button">Sí, esto es para mí. Quiero sintonizar</a>
+                                <div class="text-center reveal" style="margin-top:3rem;">
+                    <a href="#detalles" class="cta-button">Comenzar a sintonizar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             EVIDENCIAS — Carrusel scroll-snap
+             ================================================================= -->
+        <section id="evidencias" class="section">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2>Capturas de Nueva Configuración</h2>
+                </div>
+            </div>
+
+            <div class="wa-carousel" role="region" aria-label="Testimonios de clientes">
+                <div class="wa-track">
+
+                    <!-- TESTIMONIO 1 · Anónima · 18:41 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">JI</span>
+                            <span class="wa-name">Jimena · CDMX</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Oye, qué fuerte... me buscó el tipo con el que siempre recaía y por primera vez lo vi y no sentí absolutamente nada. Es como si mi cerebro ya no lo reconociera como una opción. Se siente increíble tener este control!<span class="wa-time-inline">18:41</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 2 · Anónima · 20:15 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">AL</span>
+                            <span class="wa-name">Alexa · QRO</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Es que sí dudé en inscribirme porque pensaba que sanar patrones de pareja tomaba años. Pasé por una ruptura amorosa destructiva y pensé que esto sería otro manual de amor propio. Logré identificar las creencias heredadas que me hacían buscar perfiles emocionalmente indisponibles.</p>
+                            <p class="wa-bubble">Hace unos días conocí una persona que cumple exactamente con lo que reprogramé y lo mejor es que me siento en paz, sin la ansiedad ni el miedo de antes. Una maravilla!<span class="wa-time-inline">20:15</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 3 · Anónima · 22:07 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">DA</span>
+                            <span class="wa-name">Daniela · CUN</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">No pero el finde salí con alguien que en otro momento me habría parecido aburrido porque no había drama ni conflicto. Pero sentí una paz increíble, platicamos con responsabilidad afectiva y conectamos de forma súper madura. Es real que tu cerebro solo elige lo conocido cuando cambias el código, tu radar cambia por completo. Dejar de ser adicta a la adrenalina del rechazo es el mejor regalo de mi vida.<span class="wa-time-inline">22:07</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 4 · Anónima · 18:41 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">RE</span>
+                            <span class="wa-name">Rebecca · CDMX</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">¡Hola! Solo para agradecerte. Tenía más de 6 años en terapia analizando mis relaciones y entendía perfectamente que tenía apego ansioso, pero en la práctica seguía conociendo hombres narcisistas o que no querían compromiso. Con los ejercicios de neuroalineación por fin bajé la teoría al cuerpo. Es la primera vez que aprendo a dejar de autosabotearme.</p>
+                            <p class="wa-bubble">Ya no siento esa urgencia desesperada por agradar ni la dependencia emocional que me hacía aceptar migajas. ¡Gracias!<span class="wa-time-inline">18:41</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 5 · Anónima · 20:15 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">TA</span>
+                            <span class="wa-name">Tamara · EDO MEX</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Hoy tuve una cita y fue diferente. Sin juegos, sin esa ansiedad de no saber si me va a volver a escribir. Siento que al cambiar yo, el tipo de personas que se me acercan también cambió. Todo está fluyendo.<span class="wa-time-inline">20:15</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 6 · Anónima · 22:07 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">A</span>
+                            <span class="wa-name">Elena · MTY</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">No me lo creía, pero tengo que contártelo. Conocí a alguien que es exactamente lo que puse en mi lista de sintonía, pero lo más increíble es que yo me siento súper tranquila, como si fuera lo más normal del mundo que alguien así estuviera conmigo. Cero ansiedad, cero miedo a que sea un juego. Realmente mi mente ya no acepta otra cosa que no sea eso.<span class="wa-time-inline">22:07</span></p>
+                        </div>
+                    </article>
+
                 </div>
             </div>
         </section>
@@ -896,148 +996,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-     EVIDENCIAS DE LA NUEVA CONFIGURACIÓN
-     (Carrusel Infinito Blindado — 3 Sets para Precisión Perfecta)
-     ================================================================= -->
-<section id="evidencias" class="section">
-    <div class="container">
-        <div class="section-title reveal">
-            <h2>Capturas de Nueva Configuración</h2>
-        </div>
-    </div>
-
-    <style>
-        /* Configuración Robusta del Carrusel */
-        #evidencias .carousel-container {
-            overflow: hidden;
-            width: 100%;
-            position: relative;
-            /* El degradado en los bordes es opcional, ayuda a suavizar la entrada/salida */
-            mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
-            -webkit-mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
-        }
-
-        #evidencias .testimonial-track {
-            display: flex;
-            gap: 24px;          /* Espacio entre tarjetas */
-            width: max-content;
-            /* Movemos 1/3 del ancho total porque tenemos 3 sets de tarjetas */
-            animation: scrollEvidencias 45s linear infinite;
-            will-change: transform;
-        }
-
-        /* Pausa al pasar el mouse para leer con calma */
-        #evidencias .testimonial-track:hover {
-            animation-play-state: paused;
-        }
-
-        #evidencias .whatsapp-card {
-            flex: 0 0 auto;      /* Ancho fijo, no se estira ni encoge */
-            width: 340px;        /* Ancho consistente, ajústalo a tu diseño */
-            transition: transform 0.3s ease;
-            /* Hereda el resto de estilos de tu CSS global (burbuja, colores, etc.) */
-        }
-
-        /* Animación que mueve exactamente un tercio del ancho */
-        @keyframes scrollEvidencias {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(calc(-100% / 3));
-            }
-        }
-
-        /* Ajustes para móviles */
-        @media (max-width: 768px) {
-            #evidencias .whatsapp-card {
-                width: 280px;
-            }
-            #evidencias .testimonial-track {
-                gap: 16px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            #evidencias .whatsapp-card {
-                width: 260px;
-            }
-        }
-    </style>
-
-    <div class="carousel-container">
-        <div class="testimonial-track">
-            <!--
-                ✨ ATENCIÓN: El contenido se repite 3 VECES.
-                Esto es intencional para garantizar un bucle perfecto sin huecos.
-                Si añades o quitas un testimonio, hazlo en los 3 bloques.
-            -->
-            
-            <!-- ========== BLOQUE 1 ========== -->
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>Oye, qué fuerte... me buscó el tipo con el que siempre recaía y por primera vez lo vi y no sentí absolutamente nada. Es como si mi cerebro ya no lo reconociera como una opción. Se siente increíble tener este control!</p>
-                    <span class="chat-time">18:41 ✓✓</span>
-                </div>
-            </div>
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>Hoy tuve una cita y fue diferente. Sin juegos, sin esa ansiedad de no saber si me va a volver a escribir. Siento que al cambiar yo, el tipo de personas que se me acercan también cambió. Todo está fluyendo.</p>
-                    <span class="chat-time">20:15 ✓✓</span>
-                </div>
-            </div>
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>No me vas a creer, pero tengo que contártelo. Conocí a alguien que es exactamente lo que puse en mi lista de sintonía, pero lo más loco no es eso, sino que yo me siento súper tranquila, como si fuera lo más normal del mundo que alguien así estuviera conmigo. Cero ansiedad, cero miedo a que sea un juego. Realmente mi mente ya no acepta otra cosa que no sea esto.</p>
-                    <span class="chat-time">22:07 ✓✓</span>
-                </div>
-            </div>
-
-            <!-- ========== BLOQUE 2 (Duplicado) ========== -->
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>Oye, qué fuerte... me buscó el tipo con el que siempre recaía y por primera vez lo vi y no sentí absolutamente nada. Es como si mi cerebro ya no lo reconociera como una opción. Se siente increíble tener este control!</p>
-                    <span class="chat-time">18:41 ✓✓</span>
-                </div>
-            </div>
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>Hoy tuve una cita y fue diferente. Sin juegos, sin esa ansiedad de no saber si me va a volver a escribir. Siento que al cambiar yo, el tipo de personas que se me acercan también cambió. Todo está fluyendo.</p>
-                    <span class="chat-time">20:15 ✓✓</span>
-                </div>
-            </div>
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>No me vas a creer, pero tengo que contártelo. Conocí a alguien que es exactamente lo que puse en mi lista de sintonía, pero lo más loco no es eso, sino que yo me siento súper tranquila, como si fuera lo más normal del mundo que alguien así estuviera conmigo. Cero ansiedad, cero miedo a que sea un juego. Realmente mi mente ya no acepta otra cosa que no sea esto.</p>
-                    <span class="chat-time">22:07 ✓✓</span>
-                </div>
-            </div>
-
-            <!-- ========== BLOQUE 3 (Triplicado - La clave del éxito) ========== -->
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>Oye, qué fuerte... me buscó el tipo con el que siempre recaía y por primera vez lo vi y no sentí absolutamente nada. Es como si mi cerebro ya no lo reconociera como una opción. Se siente increíble tener este control!</p>
-                    <span class="chat-time">18:41 ✓✓</span>
-                </div>
-            </div>
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>Hoy tuve una cita y fue diferente. Sin juegos, sin esa ansiedad de no saber si me va a volver a escribir. Siento que al cambiar yo, el tipo de personas que se me acercan también cambió. Todo está fluyendo.</p>
-                    <span class="chat-time">20:15 ✓✓</span>
-                </div>
-            </div>
-            <div class="whatsapp-card">
-                <div class="chat-bubble">
-                    <p>No me vas a creer, pero tengo que contártelo. Conocí a alguien que es exactamente lo que puse en mi lista de sintonía, pero lo más loco no es eso, sino que yo me siento súper tranquila, como si fuera lo más normal del mundo que alguien así estuviera conmigo. Cero ansiedad, cero miedo a que sea un juego. Realmente mi mente ya no acepta otra cosa que no sea esto.</p>
-                    <span class="chat-time">22:07 ✓✓</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-        <!-- =================================================================
+                <!-- =================================================================
              FILTRO — Algo Importante
              ================================================================= -->
         <section id="filtro" class="section section-dark">
@@ -1062,31 +1021,31 @@
 
                         <ul class="benefits-list-enhanced">
                             <li>
-                                <i class="fas fa-video"></i>
+                                <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 10l6-3v10l-6-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 <div>
                                     <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">4 Clases en Vivo (90 min)</strong>
                                     <span>Vía Zoom, para profundizar en la técnica y la práctica.</span>
                                 </div>
                             </li>
                             <li>
-                                <i class="fas fa-shield-alt"></i>
+                                <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 <div>
                                     <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Espacio Seguro</strong>
                                     <span>Sin grabaciones. Privacidad total para tu proceso de cambio.</span>
                                 </div>
                             </li>
                             <li>
-                                <i class="fas fa-headphones"></i>
+                                <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 <div>
                                     <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Herramientas de Reprogramación</strong>
                                     <span>2 audios de reprogramación y material de práctica semanal.</span>
                                 </div>
                             </li>
                             <li>
-                                <i class="fas fa-user-astronaut"></i>
+                                <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 22v-3a7 7 0 0114 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 <div>
-                                    <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Acompañamiento Directo</strong>
-                                    <span>Como tu Entrenador Mental, estaré guiando tu proceso.</span>
+                                    <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Acompañamiento</strong>
+                                    <span>Estaré presente para guiarte en un grupo privado durante todo el proceso.</span>
                                 </div>
                             </li>
                         </ul>
@@ -1099,31 +1058,41 @@
                             <div id="calendario-render" class="dates-grid"></div>
                         </div>
 
-                        <!-- GARANTÍA -->
-                        <div style="border:1px solid var(--border);padding:20px;border-radius:var(--radius-md);margin-top:2rem;background:rgba(255,255,255,0.02);">
-                            <h4 style="color:var(--text-primary);margin-bottom:8px;font-size:1rem;">Garantía de Resultados</h4>
-                            <p style="font-size:0.9rem;color:var(--text-secondary);margin:0;line-height:1.6;">
-                                Porque conocemos los resultados que puedes obtener: si después de la primera clase sientes que este no es tu proceso, te devolvemos el 100% de tu inversión. Sin preguntas.
+                                                <!-- GARANTIA — protagonista con glow -->
+                        <div class="garantia-destacada">
+                            <div class="garantia-destacada__head">
+                                <span class="garantia-destacada__icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                                </span>
+                                <h4 class="garantia-destacada__title">Garantía 100%</h4>
+                            </div>
+                            <p class="garantia-destacada__text">
+                                Si después de la primera clase piensas que este proceso no es para ti, te devolvemos el 100% de tu inversión. Sin preguntas.
                             </p>
                         </div>
                     </div>
 
                     <!-- COLUMNA DERECHA: FORMULARIO -->
                     <div class="payment-right reveal">
-                        <!-- PRECIO -->
-                        <div class="price-display" style="margin-bottom:24px;text-align:center;">
-                            <span style="display:block;font-size:0.9rem;color:var(--text-muted);margin-bottom:5px;">Inversión Total</span>
-                            <span style="font-family:var(--font-display);font-size:3rem;font-weight:300;color:var(--text-accent);line-height:1;">$2,998</span>
-                            <span style="font-size:1rem;color:var(--text-secondary);"> MXN</span>
+                                                <!-- PRECIO ANCLA -->
+                        <div class="precio-ancla">
+                            <span class="precio-ancla__label">Precio de Lista</span>
+                            <span class="precio-ancla__lista">$4,500</span>
+                            <div class="precio-ancla__actual">
+                                <span class="precio-ancla__numero">$2,997</span>
+                                <span class="precio-ancla__moneda">MXN</span>
+                            </div>
+                                                        <span class="precio-ancla__badge precio-ancla__badge--texto">preventa</span>
+                            <span class="precio-ancla__msi">o <strong>3 × $999 MXN</strong> con tarjeta de crédito</span>
                         </div>
 
                         <!-- BONUS -->
                         <div style="background:linear-gradient(135deg,rgba(196,160,67,0.12),transparent);padding:20px;border-radius:var(--radius-md);margin-bottom:24px;border-left:3px solid var(--text-accent);">
                             <h5 style="color:var(--text-accent);margin:0 0 10px 0;text-transform:uppercase;letter-spacing:1px;font-size:0.8rem;">Bonus</h5>
                             <p style="font-size:0.9rem;color:var(--text-secondary);margin:0;line-height:1.55;">
-                                <strong style="color:var(--text-primary);">Al inscribirte ahora</strong>, recibes de inmediato un protocolo de <strong style="color:var(--text-primary);">"destintoxicación emocional"</strong> de relaciones anteriores.
+                                <strong style="color:var(--text-primary);">Al inscribirte ahora</strong>, recibes de inmediato un protocolo de <strong style="color:var(--text-primary);">"desintoxicación emocional"</strong> de relaciones anteriores.
                                 <span style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;color:var(--text-primary);">
-                                    <i class="fas fa-headphones" aria-hidden="true"></i>
+                                    <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 </span>
                             </p>
                         </div>
@@ -1136,30 +1105,40 @@
 
                             <div class="form-group">
                                 <label for="name">Nombre Completo</label>
-                                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Tu nombre completo" minlength="3" maxlength="80" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+">
+                                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Tu nombre completo" minlength="3" maxlength="50" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+">
                             </div>
                             <div class="form-group">
                                 <label for="email">Correo Electrónico</label>
                                 <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@correo.com">
                             </div>
-                            <div class="form-group">
-                                <label for="whatsapp">WhatsApp (internacional)</label>
-                                <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" maxlength="15">
+                                                        <div class="form-group">
+                                <label for="whatsapp">WhatsApp (con clave de país)</label>
+                                <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" maxlength="18" placeholder="+52 55 1234 5678" inputmode="tel">
                             </div>
 
-                            <button type="submit" id="submit-payment-btn" class="cta-button large">Convertirme en la frecuencia</button>
+                                                        <button type="submit" id="submit-payment-btn" class="cta-button large">Asegurar mi entrenamiento</button>
                         </form>
 
-                        <div class="payment-methods" aria-label="Métodos de pago aceptados">
-                            <i class="fab fa-cc-visa" aria-hidden="true" title="Visa"></i>
-                            <i class="fab fa-cc-mastercard" aria-hidden="true" title="Mastercard"></i>
-                            <i class="fas fa-building-columns" aria-hidden="true" title="Transferencia"></i>
+                        <!-- BOTÓN SECUNDARIO — WhatsApp (atención personal) -->
+                        <a href="https://wa.me/525525049060" target="_blank" rel="noopener" class="btn-whatsapp-secundario">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <span class="btn-whatsapp-secundario__text">
+                                <span class="btn-whatsapp-secundario__title">¿Tienes alguna duda?</span>
+                                <span class="btn-whatsapp-secundario__sub">Escríbenos por WhatsApp</span>
+                            </span>
+                        </a>
+
+
+                                                <div class="payment-methods" aria-label="Métodos de pago aceptados">
+                                                        <svg class="pay-badge" role="img" aria-label="Visa" viewBox="0 0 40 16" width="40" height="16"><text x="20" y="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" font-style="italic" fill="currentColor" letter-spacing="0.5">VISA</text></svg>
+                            <svg class="pay-badge" role="img" aria-label="Mastercard" viewBox="0 0 34 20" width="34" height="20"><circle cx="13" cy="10" r="9" fill="#EB001B"/><circle cx="21" cy="10" r="9" fill="#F79E1B"/><path d="M17 3.2a9 9 0 000 13.6 9 9 0 000-13.6z" fill="#FF5F00"/></svg>
+                            <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 3l9 5v2H3V8l9-5zM5 10v7M10 10v7M14 10v7M19 10v7M3 20h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             <span>Transferencia</span>
                         </div>
 
                         <div style="text-align:center;margin-top:15px;">
                             <p style="font-size:0.75rem;color:var(--text-muted);">
-                                <i class="fas fa-lock" style="color:var(--text-accent);"></i> Pago 100% seguro
+                                <svg class="fa-svg" style="color:var(--text-accent);" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> Pago 100% seguro
                             </p>
                         </div>
                     </div><!-- /.payment-right -->
@@ -1176,14 +1155,14 @@
     <footer class="main-footer">
         <div class="container">
             <div class="footer-content">
-                <p><a href="index.html">← Volver a Inicio</a></p>
+                <p><a href="index.html">← Volver a Inicio</a></p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Float -->
     <a href="https://wa.me/525525049060" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+        <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
 
     <!-- =================================================================
@@ -1202,7 +1181,7 @@
                 Es normal que la mente busque excusas para mantener la programación actual; el cambio requiere energía. Si tuviste un problema técnico o deseas resolver una duda antes de dar el paso, contacta a coordinación.
             </p>
             <a href="https://wa.me/525525049060?text=Hola,%20estuve%20a%20punto%20de%20inscribirme%20y%20necesito%20ayuda." target="_blank" class="cta-button large allow-wrap" style="background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 15px rgba(37,211,102,0.3);">
-                <i class="fab fa-whatsapp cta-icon" style="font-size:1.2rem;"></i>
+                <svg class="fa-svg cta-icon" style="font-size:1.2rem;" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 Hablar con un asesor
             </a>
         </div>
@@ -1222,8 +1201,8 @@
         window.FLOW_FIELD_CONFIG = {
             theme: 'romantic',
             speedFactor: 0.32,      // más lento = más etéreo
-            opacityFactor: 0.50,    // partículas más suaves
-            lineCount: 0.75         // densidad reducida = más espacio
+                        opacityFactor: 0.50,    // partículas más suaves
+            density: 0.75           // densidad reducida = más espacio
         };
     </script>
 
@@ -1252,9 +1231,9 @@
             // Formato: { dia: "texto visible", estado: "disponible" | "lleno", textoBadge: "texto" }
             // =====================================================================
             const CONFIG_FECHAS = [
-                { dia: "Sábado 03 de Octubre",  hora: "09:00 AM (CDMX)", estado: "lleno",      textoBadge: "Cupo Lleno" },
-                { dia: "Sábado 17 de Octubre", hora: "12:30 PM (CDMX)", estado: "lleno",      textoBadge: "Cupo Lleno" },
-                { dia: "Martes 20 de Octubre",  hora: "08:00 PM (CDMX)", estado: "disponible", textoBadge: "Últimos lugares" }
+                { dia: "Sábado 09 de Enero",  hora: "09:00 AM (CDMX)", estado: "lleno",      textoBadge: "Cupo Lleno" },
+                { dia: "Sábado 09 de Enero", hora: "12:30 PM (CDMX)", estado: "lleno",      textoBadge: "Cupo Lleno" },
+                { dia: "Martes 19 de Enero",  hora: "08:00 PM (CDMX)", estado: "disponible", textoBadge: "Últimos lugares" }
             ];
 
             // =====================================================================
@@ -1463,100 +1442,7 @@
     </script>
 
 
-    <!-- intl-tel-input CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.0.0/build/css/intlTelInput.css">
-    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.0.0/build/js/intlTelInput.min.js"></script>
-
-    <!-- form-validation.js: cargado con shim para bloquear iti externo -->
-    <script>
-        /* Shim: interceptar intlTelInput ANTES de que form-validation.js lo use.
-           Guardamos el constructor real y devolvemos una instancia sin utilsScript. */
-        (function() {
-            function shimITI() {
-                if (typeof intlTelInput === 'undefined') { setTimeout(shimITI, 30); return; }
-                if (window.__itiShimmed) return;
-                window.__itiShimmed = true;
-                const _real = intlTelInput;
-                window.intlTelInput = function(el, opts) {
-                    /* Forzar siempre: sin utilsScript, sin validación */
-                    delete opts.utilsScript;
-                    opts.initialCountry = opts.initialCountry || 'mx';
-                    return _real(el, opts);
-                };
-                /* Copiar propiedades estáticas (getInstance, etc.) */
-                Object.keys(_real).forEach(k => { window.intlTelInput[k] = _real[k]; });
-            }
-            shimITI();
-        })();
-    </script>
+        <!-- Validación del formulario — fuente única, sin dependencias externas -->
     <script src="js/form-validation.js"></script>
-
-    <!-- intl-tel-input: control total, sin validación de formato -->
-    <style>
-        .iti { display: block !important; width: 100% !important; position: relative !important; }
-        #whatsapp { width: 100% !important; box-sizing: border-box !important;
-                    padding-left: 52px !important; height: 48px !important; line-height: normal !important; }
-        /* Suprimir cualquier color de validación que inyecte iti o form-validation.js */
-        #whatsapp,
-        #whatsapp:focus,
-        #whatsapp.iti__tel-input,
-        .iti--invalid #whatsapp,
-        .iti--valid   #whatsapp,
-        #inscription-form #whatsapp:invalid,
-        #inscription-form #whatsapp:valid {
-            border-color: inherit !important;
-            box-shadow: none !important;
-            outline: none !important;
-            color: inherit !important;
-        }
-        /* Ocultar el mensaje de error nativo del browser y el de iti */
-        #whatsapp::-webkit-validation-bubble-message { display: none !important; }
-        .iti__error-message, .iti__valid-message { display: none !important; }
-    </style>
-    <script>
-        (function() {
-            /* Interceptar intlTelInput antes de que form-validation.js lo llame */
-            function setupITI() {
-                const input = document.getElementById('whatsapp');
-                if (!input || typeof intlTelInput === 'undefined') {
-                    setTimeout(setupITI, 50); return;
-                }
-
-                /* Destruir TODAS las instancias previas (la de form-validation.js incluida) */
-                const allInstances = [window._itiInstance, input._iti,
-                    intlTelInput.getInstance ? intlTelInput.getInstance(input) : null];
-                allInstances.forEach(inst => { if (inst) try { inst.destroy(); } catch(e){} });
-
-                /* Crear instancia limpia: solo bandera + dropdown, cero validación */
-                const iti = intlTelInput(input, {
-                    initialCountry: 'mx',
-                    preferredCountries: ['mx', 'us', 'co', 'ar', 'es']
-                    /* SIN utilsScript = sin validación de formato, sin rojo, sin verde */
-                });
-                window._itiInstance = iti;
-
-                /* Eliminar clases de error/válido en cada evento del input */
-                ['input','change','blur','focus','keyup','keydown'].forEach(ev => {
-                    input.addEventListener(ev, () => {
-                        input.classList.remove('iti__tel-input--invalid',
-                                               'iti__tel-input--valid',
-                                               'error', 'valid', 'is-invalid', 'is-valid');
-                        input.style.borderColor = '';
-                        input.style.boxShadow   = '';
-                        input.style.color       = '';
-                        /* Quitar también clases que form-validation.js pueda añadir al .iti wrapper */
-                        const wrapper = input.closest('.iti');
-                        if (wrapper) {
-                            wrapper.classList.remove('iti--invalid','iti--valid','error','valid');
-                        }
-                    }, true); /* capture:true para correr ANTES de form-validation.js */
-                });
-            }
-
-            /* Correr inmediatamente Y cuando el DOM esté listo, para capturar ambos casos */
-            setupITI();
-            document.addEventListener('DOMContentLoaded', setupITI);
-        })();
-    </script>
 </body>
 </html>

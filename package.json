@@ -7,6 +7,7 @@
     "build": "node scripts/inject-stripe-key.js"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.12",
     "nodemailer": "^8.0.2",
     "resend": "^6.10.0",
     "stripe": "^20.3.1"

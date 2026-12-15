@@ -1,6 +1,61 @@
 # ✅ IMPLEMENTACIÓN COMPLETADA - Mejoras de Formularios
 
-## 📌 Resumen Ejecutivo
+## 🔒 FLUJO DE PAGO SEGURO (v2 — OBLIGATORIO ANTES DE DEPLOY)
+
+El flujo de entrega post-pago fue reconstruido para cerrar un bypass de seguridad:
+cualquiera podía forjar `success.html?name=&email=&product=...` y recibir Zoom/audios
+sin pagar. Lee esto antes de desplegar.
+
+### Arquitectura actual (una sola fuente de verdad: Stripe)
+
+```
+1. Usuario llena form  →  send-contact  →  correo al ADMIN (mentalentrenador@gmail.com)
+                                            [correo de LEAD, antes de pagar — intacto]
+2. Usuario paga        →  Stripe checkout.session.completed
+3a. Webhook  (PRIMARIO) →  stripe-webhook → sendWelcome()   [Zoom + audios]
+3b. Nav (RESPALDO)      →  success.html → verify-session → sendWelcome()
+        (valida session_id contra Stripe; idempotente: nunca duplica correo)
+```
+
+- La bienvenida con Zoom/audios **solo** se envía con el pago verificado.
+- El correo genérico "Tu compra ha sido confirmada" (obsoleto) fue **eliminado**.
+- La PII ya **no** viaja en la URL de éxito (solo `?session_id=`).
+
+### Archivos del flujo seguro
+
+| Archivo | Rol |
+|---|---|
+| `netlify/functions/_welcome-mailer.js` | Módulo interno. Único responsable del correo (Zoom/audios). **No es endpoint** (prefijo `_`). Idempotente vía Netlify Blobs. |
+| `netlify/functions/verify-session.js` | Endpoint público. Valida `session_id` contra Stripe y entrega si está pagado. |
+| `netlify/functions/stripe-webhook.js` | Fuente primaria. Verifica firma y entrega. |
+| `netlify/functions/send-welcome.js` | Shim blindado (compat). Exige `session_id`; ya no envía a ciegas. |
+| `success.html` | Solo lee `session_id`, llama a `verify-session`. No envía PII. |
+| `create-checkout-session.js` | `success_url` = `...?session_id={CHECKOUT_SESSION_ID}` (sin PII). |
+
+### ⚠️ Checklist OBLIGATORIO antes de cada deploy
+
+- [ ] **`@netlify/blobs`** está en `package.json` (Netlify lo provee nativo en runtime de funciones).
+- [ ] **Stripe Dashboard → Webhooks**: endpoint `/.netlify/functions/stripe-webhook`
+      activo y suscrito a `checkout.session.completed`.
+- [ ] `STRIPE_WEBHOOK_SECRET` en Netlify coincide con el "Signing secret" del endpoint en Stripe.
+- [ ] `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID_CALMA`, `STRIPE_PRICE_ID_PAREJA` definidos.
+- [ ] `RESEND_API_KEY` definido (correo de bienvenida y de admin).
+
+### 🧪 Verificación (ejecutar antes de publicar)
+
+```bash
+node scripts/test-success-page.js    # 13 checks: success.html sigue el flujo seguro
+node scripts/test-security-fix.js    # 18 checks: anti-forgery, anti-duplicado, webhook
+```
+
+Prueba end-to-end en Stripe (modo test, tarjeta `4242 4242 4242 4242`):
+- Pago OK → recibe **1** correo de bienvenida (no 2), con Zoom/audios.
+- Cancelar → se abre el **modal de rescate** en la landing (`?estado=cancelado`).
+- Abrir `success.html` sin `session_id` → status neutro, **no** envía correo.
+
+---
+
+## 📌 Resumen Ejecutivo (formularios)
 
 Se han implementado exitosamente todas las mejoras solicitadas para los formularios de ambos programas con **validación estricta** y **preservación total de integraciones con Stripe y Netlify**.
 
@@ -203,8 +258,8 @@ Se han implementado exitosamente todas las mejoras solicitadas para los formular
 ### 2. Integraciones
 - [ ] Nombre limpio llega a Stripe
 - [ ] WhatsApp en E.164 llega a Stripe
-- [ ] Email send-contact se dispara
-- [ ] send-welcome se dispara después de pago
+- [ ] Email send-contact se dispara (correo al ADMIN al registrarse)
+- [ ] Tras pago pagado: verify-session / stripe-webhook entregan bienvenida (1 sola vez)
 
 ### 3. UX
 - [ ] Selector de países visible y funcional

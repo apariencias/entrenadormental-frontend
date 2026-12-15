@@ -1,0 +1,315 @@
+/* ===================================================================
+   INVERSION — Compartido (La Calma de Mamá · Pareja Ideal · Mentoría)
+   Garantía protagonista (glow) · Precio ancla · Botón WhatsApp secundario
+   Mobile-first. Se enlaza desde el <head> con una sola línea.
+   =================================================================== */
+
+/* -------------------------------------------------------------------
+   1. GARANTÍA PROTAGONISTA — recuadro con luz radial dorada detrás
+   ------------------------------------------------------------------- */
+.garantia-destacada {
+    position: relative;
+    margin-top: 2rem;
+    padding: 24px 22px 22px;
+    border: 1px solid var(--border-accent, rgba(196, 160, 67, 0.35));
+    border-radius: var(--radius-md, 12px);
+    background: rgba(196, 160, 67, 0.04);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Luz radial detrás del recuadro (halo dorado suave, sin animación ruidosa) */
+.garantia-destacada::before {
+    content: '';
+    position: absolute;
+    inset: -40% -20%;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(196, 160, 67, 0.28) 0%,
+        rgba(196, 160, 67, 0.10) 35%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+/* Línea superior dorada que enmarca el recuadro */
+.garantia-destacada::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gold-gradient-1, linear-gradient(135deg, #c4a043 0%, #e0c866 100%));
+    opacity: 0.9;
+}
+
+.garantia-destacada__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.garantia-destacada__icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border-accent, rgba(196, 160, 67, 0.35));
+    background: var(--accent-gold-dim, rgba(196, 160, 67, 0.12));
+    color: var(--text-accent, #c4a043);
+}
+
+.garantia-destacada__icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.garantia-destacada__title {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text-primary, #EAEDED);
+    line-height: 1.2;
+    margin: 0;
+}
+
+.garantia-destacada__text {
+    font-size: 0.9rem;
+    color: var(--text-secondary, #AEB6BF);
+    margin: 0;
+    line-height: 1.62;
+}
+
+/* Respiración del halo solo en hover/touch, respeta reduced-motion */
+@media (hover: hover) {
+    .garantia-destacada {
+        transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .garantia-destacada:hover {
+        border-color: var(--text-accent, #c4a043);
+        box-shadow: 0 0 32px -6px rgba(196, 160, 67, 0.35);
+    }
+}
+
+/* -------------------------------------------------------------------
+   2. PRECIO ANCLA — módulo contenido: lista tachada + preventa + MSI
+   ------------------------------------------------------------------- */
+.precio-ancla {
+    position: relative;
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 12px 20px 10px;
+    border: 1px solid var(--border-accent, rgba(196, 160, 67, 0.30));
+    border-radius: var(--radius-md, 12px);
+    background: linear-gradient(160deg, rgba(196, 160, 67, 0.06), rgba(196, 160, 67, 0.01));
+}
+
+.precio-ancla__label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted, #52525b);
+    margin-bottom: 2px;
+}
+
+/* Precio de lista — tachado, secundario en jerarquía */
+.precio-ancla__lista {
+    display: inline-block;
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(1.05rem, 3.4vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text-muted, #52525b);
+    text-decoration: line-through;
+    text-decoration-color: rgba(196, 160, 67, 0.55);
+    text-decoration-thickness: 1.5px;
+    margin-bottom: 2px;
+}
+
+.precio-ancla__actual {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    line-height: 0.95;
+}
+
+.precio-ancla__numero {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(2.4rem, 8.5vw, 3rem);
+    font-weight: 300;
+    color: var(--text-accent, #c4a043);
+}
+
+.precio-ancla__moneda {
+    font-size: 0.95rem;
+    color: var(--text-secondary, #AEB6BF);
+}
+
+/* Badge preventa — versalitas doradas, sin píldora.
+   A este tamaño el trazo y el punto estorban: lee como sello de estado. */
+.precio-ancla__badge {
+    display: block;
+    margin-top: 8px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-accent, #c4a043);
+    opacity: 0.9;
+}
+
+/* Variante heredada — mismo tratamiento compacto */
+.precio-ancla__badge--texto {
+    display: block;
+    margin-top: 8px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-accent, #c4a043);
+    opacity: 0.9;
+}
+
+.precio-ancla__badge--texto::before {
+    display: none;
+}
+
+.precio-ancla__badge-dot {
+    display: none;
+}
+
+/* Línea MSI — separada por divisor sutil */
+.precio-ancla__msi {
+    display: block;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.85rem;
+    letter-spacing: 0.01em;
+    color: var(--text-secondary, #AEB6BF);
+}
+
+.precio-ancla__msi strong {
+    color: var(--text-primary, #EAEDED);
+    font-weight: 600;
+}
+
+/* -------------------------------------------------------------------
+   3. BOTÓN WHATSAPP SECUNDARIO — 2 líneas, ghost, no compite con el CTA
+   ------------------------------------------------------------------- */
+.btn-whatsapp-secundario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px 20px;
+    border-radius: var(--radius-md, 12px);
+    border: 1px solid rgba(37, 211, 102, 0.45);
+    background: transparent;
+    color: var(--text-secondary, #AEB6BF);
+    font-family: var(--font-body, sans-serif);
+    text-align: left;
+    text-decoration: none;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Columna de texto (2 líneas) */
+.btn-whatsapp-secundario__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.25;
+}
+
+.btn-whatsapp-secundario__title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary, #EAEDED);
+    letter-spacing: 0.005em;
+}
+
+.btn-whatsapp-secundario__sub {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #25d366;
+    letter-spacing: 0.01em;
+}
+
+.btn-whatsapp-secundario svg {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: #25d366;
+}
+
+.btn-whatsapp-secundario:hover {
+    background: rgba(37, 211, 102, 0.08);
+    border-color: #25d366;
+    box-shadow: 0 0 18px -6px rgba(37, 211, 102, 0.4);
+}
+
+@media (hover: none) {
+    /* En táctil: feedback al tap, sin dejar color colgado */
+    .btn-whatsapp-secundario:active {
+        background: rgba(37, 211, 102, 0.12);
+    }
+}
+
+/* En pantallas muy estrechas el texto se centra */
+@media (max-width: 380px) {
+    .btn-whatsapp-secundario {
+        gap: 10px;
+        padding: 12px 16px;
+    }
+    .btn-whatsapp-secundario__title {
+        font-size: 0.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .garantia-destacada,
+    .btn-whatsapp-secundario {
+        transition: none;
+    }
+}
+
+/* -------------------------------------------------------------------
+   4. AJUSTES MÓVIL — la mayoría de vistas son en teléfono
+   ------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    .garantia-destacada {
+        padding: 20px 18px;
+    }
+    .garantia-destacada__title {
+        font-size: 1.12rem;
+    }
+    .precio-ancla {
+        margin-bottom: 18px;
+        padding: 10px 16px 9px;
+    }
+    .precio-ancla__numero {
+        font-size: 2.35rem;
+    }
+    .precio-ancla__lista {
+        font-size: 1.05rem;
+    }
+}

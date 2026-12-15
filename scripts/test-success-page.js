@@ -1,16 +1,21 @@
 #!/usr/bin/env node
 
 /**
- * Test de validación del Success Page
- * Simula los parámetros que Stripe envía después de un pago exitoso
+ * Test de validación del Success Page (flujo SEGURO actual).
+ *
+ * Ya NO valida que success.html lea name/email/product de la URL
+ * (eso era el agujero de seguridad). Ahora verifica que:
+ *   - success.html consume SOLO session_id y llama a verify-session
+ *   - NO reenvía datos personales desde el navegador
+ *
+ * La prueba de la lógica server-side (Stripe + idempotencia) vive en
+ * scripts/test-security-fix.js — ejecútala también.
  */
 
 const fs = require('fs');
 
-// Leer el archivo success.html
 const successContent = fs.readFileSync('success.html', 'utf-8');
 
-// Verificaciones
 const checks = [
     {
         name: 'Meta charset UTF-8',
@@ -25,28 +30,20 @@ const checks = [
         test: () => successContent.includes('"Sintoniza a tu Pareja Ideal"')
     },
     {
-        name: 'Fetch a send-welcome presente',
-        test: () => successContent.includes('/.netlify/functions/send-welcome')
+        name: 'Lee session_id de la URL',
+        test: () => successContent.includes('params.get("session_id")')
     },
     {
-        name: 'URLSearchParams para leer parámetros',
-        test: () => successContent.includes('new URLSearchParams(window.location.search)')
+        name: 'Llama a verify-session (endpoint seguro)',
+        test: () => successContent.includes('/.netlify/functions/verify-session')
     },
     {
-        name: 'Manejo de parámetro "name"',
-        test: () => successContent.includes('params.get("name")')
+        name: 'Valida formato de session_id (cs_)',
+        test: () => successContent.includes('sessionId.startsWith("cs_")')
     },
     {
-        name: 'Manejo de parámetro "email"',
-        test: () => successContent.includes('params.get("email")')
-    },
-    {
-        name: 'Manejo de parámetro "product"',
-        test: () => successContent.includes('params.get("product")')
-    },
-    {
-        name: 'Manejo de parámetro "audio"',
-        test: () => successContent.includes('params.get("audio")')
+        name: 'Maneja respuesta paid del servidor',
+        test: () => successContent.includes('data.paid')
     },
     {
         name: 'HTML element #title para título',
@@ -56,37 +53,43 @@ const checks = [
         name: 'HTML element #text para contenido',
         test: () => successContent.includes('document.getElementById("text")')
     },
+    // ---- SEGURIDAD: el navegador NO debe enviar datos personales ----
     {
-        name: 'HTML element #next-text para siguiente',
-        test: () => successContent.includes('document.getElementById("next-text")')
+        name: '[SEGURIDAD] NO envía name/email/product desde el navegador',
+        test: () => !successContent.includes('JSON.stringify({ name, email, product')
     },
     {
-        name: 'Envío de datos a send-welcome',
-        test: () => successContent.includes('body: JSON.stringify({ name, email, product, tone, audio })')
+        name: '[SEGURIDAD] NO lee params.get("email")',
+        test: () => !successContent.includes('params.get("email")')
+    },
+    {
+        name: '[SEGURIDAD] NO lee params.get("name")',
+        test: () => !successContent.includes('params.get("name")')
+    },
+    {
+        name: '[SEGURIDAD] NO llama al viejo send-welcome público',
+        test: () => !successContent.includes('/.netlify/functions/send-welcome')
     }
 ];
 
-// Ejecutar pruebas
-console.log('🧪 Ejecutando pruebas de Success Page...\n');
+console.log('🧪 Ejecutando pruebas de Success Page (flujo seguro)...\n');
 
 let passed = 0;
 let failed = 0;
 
-checks.forEach((check, index) => {
+checks.forEach((check) => {
     const result = check.test();
-    const status = result ? '✅' : '❌';
-    console.log(`${status} ${check.name}`);
-    if (result) {
-        passed++;
-    } else {
-        failed++;
-    }
+    console.log(`${result ? '✅' : '❌'} ${check.name}`);
+    result ? passed++ : failed++;
 });
-
 console.log(`\n📊 Resultados: ${passed} pasadas, ${failed} fallidas\n`);
 
 if (failed === 0) {
-    console.log('✨ ¡Todas las pruebas pasaron! Success.html está correctamente configurado.');
+    console.log('✨ Success.html implementa el flujo seguro (session_id -> verify-session).');
+    console.log('   Tip: ejecuta también  node scripts/test-security-fix.js');
+    process.exit(0);
 } else {
-    console.log('⚠️  Hay pruebas que fallaron. Revisa el archivo success.html.');
+    console.log('⚠️  Hay pruebas que fallaron. Revisa success.html.');
+    process.exit(1);
 }
+

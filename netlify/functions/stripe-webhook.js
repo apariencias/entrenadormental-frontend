@@ -1,58 +1,83 @@
 // netlify/functions/stripe-webhook.js
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-const nodemailer = require('nodemailer');
-
-const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT, 10),
-    secure: process.env.SMTP_SECURE === 'true',
-    auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-    },
-});
+// FUENTE PRIMARIA de entrega.
+// Verifica la firma de Stripe y, en 'checkout.session.completed' pagado,
+// envía la bienvenida REAL (Zoom + audios) usando el módulo interno.
+// Idempotente: si verify-session ya entregó, no reenvía (Netlify Blobs).
+const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
+const { sendWelcome } = require("./_welcome-mailer");
 
 exports.handler = async (event) => {
     const headers = { "Content-Type": "application/json; charset=utf-8" };
-    const sig = event.headers['stripe-signature'];
+  const sig = event.headers["stripe-signature"];
+
+  // Stripe requiere el body CRUDO para validar la firma.
+  let rawBody = event.body;
+  if (event.isBase64Encoded) {
+    rawBody = Buffer.from(event.body || "", "base64").toString("utf8");
+  }
+  if (!rawBody) {
+    return { statusCode: 400, headers, body: "Sin body" };
+  }
+
     let webhookEvent;
-
     try {
-        webhookEvent = stripe.webhooks.constructEvent(event.body, sig, process.env.STRIPE_WEBHOOK_SECRET);
+    webhookEvent = stripe.webhooks.constructEvent(
+      rawBody,
+      sig,
+      process.env.STRIPE_WEBHOOK_SECRET
+    );
     } catch (err) {
-        console.log(`Webhook signature verification failed.`, err.message);
-        return { statusCode: 400, headers };
+    console.log("Webhook signature verification failed:", err.message);
+    return { statusCode: 400, headers, body: "Firma inválida" };
     }
 
-    if (webhookEvent.type === 'checkout.session.completed') {
+  if (webhookEvent.type === "checkout.session.completed") {
         const session = webhookEvent.data.object;
-
-        // CAMBIO CLAVE: Leemos los datos desde los metadatos
         const md = session.metadata || {};
-        const customerName = md.customerName || md.customer_name || md.customer_name_full || md.name || 'Cliente';
-        const customerWhatsapp = md.customerWhatsapp || md.customer_whatsapp || md.whatsapp || '';
-        const customerEmail = (session.customer_details && session.customer_details.email) || md.customerEmail || md.customer_email || '';
 
-        console.log(`¡Pago exitoso para ${customerName} (${customerEmail})!`);
-        console.log(`WhatsApp: ${customerWhatsapp}`);
+    const paid =
+      session.payment_status === "paid" || session.status === "complete";
 
-        const mailOptions = {
-            from: `"Tu Nombre o Empresa" <${process.env.SMTP_USER}>`,
-            to: customerEmail,
-            subject: '¡Bienvenido! Tu compra ha sido confirmada',
-            text: `Hola ${customerName},\n\nGracias por tu compra. Ya tienes acceso a nuestro producto.\n\nID de la transacción: ${session.id}\n\nNos pondremos en contacto contigo al WhatsApp ${customerWhatsapp} si es necesario.\n\n¡Que lo disfrutes!`,
-            html: `<p>Hola <strong>${customerName}</strong>,</p><p>Gracias por tu compra. Ya tienes acceso a nuestro producto.</p><p>ID de la transacción: <em>${session.id}</em></p><p>Nos pondremos en contacto contigo al WhatsApp <strong>${customerWhatsapp}</strong> si es necesario.</p><p>¡Que lo disfrutes!</p>`,
-        };
-
-        try {
-            await transporter.sendMail(mailOptions);
-            console.log('Correo de confirmación enviado a:', customerEmail);
-            return { statusCode: 200, headers };
-        } catch (emailError) {
-            console.error('Error al enviar el correo:', emailError);
-            return { statusCode: 500, headers, body: 'Failed to send email' };
-        }
+    if (!paid) {
+      console.log(`Sesión ${session.id} completada sin pago confirmado. Se ignora.`);
+      return { statusCode: 200, headers, body: JSON.stringify({ ignored: true }) };
     }
 
-    return { statusCode: 200, headers };
+    const email =
+      (session.customer_details && session.customer_details.email) ||
+      md.customerEmail ||
+      session.customer_email ||
+      "";
+    const name =
+      md.customerName ||
+      (session.customer_details && session.customer_details.name) ||
+      "Hola";
+    const product = md.productName || "La Calma de Mamá";
+
+    if (!email) {
+      console.error(`[webhook] Sesión pagada sin email: ${session.id}`);
+      return { statusCode: 200, headers, body: JSON.stringify({ delivered: false, reason: "missing_email" }) };
+    }
+        try {
+      const result = await sendWelcome({
+        name,
+        email,
+        product,
+        sessionId: session.id,
+      });
+      console.log(`[webhook] ${session.id} -> entregado=${result.sent} (${result.reason || "ok"})`);
+      return {
+        statusCode: 200,
+        headers,
+        body: JSON.stringify({ delivered: result.sent === true, reason: result.reason || null }),
+};
+    } catch (err) {
+      console.error("[webhook] Error enviando bienvenida:", err);
+      // Devolvemos 500 para que Stripe reintente el webhook más tarde.
+      return { statusCode: 500, headers, body: "Failed to send welcome" };
+    }
+  }
+
+  // Otros eventos: ACK para que Stripe no reintente.
+  return { statusCode: 200, headers };
 };

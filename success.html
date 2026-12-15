@@ -27,9 +27,10 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KRKC2GQQ"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <!-- ZONA DE GESTION EDITABLE
+        <!-- ZONA DE GESTION EDITABLE
     - MENSAJES_POR_CURSO: objeto SUCCESS_CONFIG
-    - PARAMETROS_URL: name, email, product, tone, audio
+    - SEGURIDAD: el navegador NO lee ni envía datos personales.
+      Solo consume session_id y verifica el pago contra Stripe (verify-session).
     -->
     <div class="wrap">
         <h1 id="title">Tu pago fue confirmado</h1>
@@ -52,28 +53,53 @@
             }
         };
 
-        (async function initSuccess() {
-            const params = new URLSearchParams(window.location.search);
-            const name = params.get("name");
-            const email = params.get("email");
-            const product = params.get("product") || "La Calma de Mamá";
-            const tone = params.get("tone") || "f";
-            const audio = params.get("audio") || "";
+                const DEFAULT_PRODUCT = "La Calma de Mamá";
 
-            const config = SUCCESS_CONFIG[product] || SUCCESS_CONFIG["La Calma de Mamá"];
+        function render(productKey) {
+            const config = SUCCESS_CONFIG[productKey] || SUCCESS_CONFIG[DEFAULT_PRODUCT];
             document.getElementById("title").textContent = config.title;
             document.getElementById("text").innerHTML = config.text;
             document.getElementById("next-text").textContent = config.nextText;
+        }
 
-            if (!name || !email) return;
+        (async function initSuccess() {
+            // SEGURIDAD: el navegador NO aporta datos personales ni producto.
+            // Solo se lee el session_id que Stripe añade a la URL de éxito.
+            const params = new URLSearchParams(window.location.search);
+            const sessionId = params.get("session_id");
+
+            // Estado neutro por defecto: nada se envía hasta verificar el pago.
+            render(DEFAULT_PRODUCT);
+
+            if (!sessionId || !sessionId.startsWith("cs_")) {
+                // Sin session_id no hay verificación posible: no se envía nada.
+                document.getElementById("title").textContent = "No pudimos verificar tu pago";
+                document.getElementById("text").textContent =
+                    "No encontramos una referencia de pago válida en este enlace. Si ya realizaste tu compra, revisa tu correo o contáctanos.";
+                document.getElementById("next-text").textContent =
+                    "Si el cargo aparece en tu estado de cuenta y no recibes acceso, escríbenos a hola@entrenadormental.mx.";
+                return;
+            }
+
             try {
-                await fetch("/.netlify/functions/send-welcome", {
+                const res = await fetch("/.netlify/functions/verify-session", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ name, email, product, tone, audio })
+                    body: JSON.stringify({ session_id: sessionId }),
                 });
+                const data = await res.json().catch(() => ({}));
+
+                if (data && data.paid) {
+                    render(data.product || DEFAULT_PRODUCT);
+                } else if (data && data.paid === false) {
+                    document.getElementById("title").textContent = "Pago no confirmado";
+                    document.getElementById("text").textContent =
+                        "Aún no registramos la confirmación de tu pago. Si acabas de pagar, espera unos segundos y recarga esta página.";
+                    document.getElementById("next-text").textContent = "";
+                }
+                // Si verify falla (error de red), se mantiene el estado neutro.
             } catch (error) {
-                console.error("No se pudo enviar bienvenida:", error);
+                console.error("No se pudo verificar la sesión:", error);
             }
         })();
     </script>

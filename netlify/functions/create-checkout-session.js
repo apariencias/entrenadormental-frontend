@@ -21,10 +21,6 @@ const PRODUCT_SLUG_MAP = {
     "La Calma de Mamá": "la-calma-de-mama",
     "Sintoniza a tu Pareja Ideal": "pareja-ideal",
 };
-const PRODUCT_AUDIO_MAP = {
-    "La Calma de Mamá": "https://entrenadormental.mx/assets/audios/neuro-alineacion-inicial.mp3",
-    "Sintoniza a tu Pareja Ideal": "https://entrenadormental.mx/assets/audios/sincronicidad-inicial.mp3",
-};
 // =============================================================================
 
 function jsonResponse(statusCode, payload) {
@@ -104,12 +100,9 @@ exports.handler = async (event) => {
         successUrl = `${baseUrl}/${successUrl.replace(/^\//, '')}`;
     }
 
-    // Datos del producto para el audio (puedes personalizar por producto si quieres)
-    const productTone = typeof body.productTone === "string" ? body.productTone.trim() : "f";
-    const audioLink = PRODUCT_AUDIO_MAP[productName] || PRODUCT_AUDIO_MAP["La Calma de Mamá"];
-    const timestamp = Date.now();
-
-    successUrl = `${successUrl}?email=${encodeURIComponent(customerEmail)}&name=${encodeURIComponent(customerName)}&product=${encodeURIComponent(productName)}&tone=${productTone}&audio=${encodeURIComponent(audioLink)}&t=${timestamp}`;
+        // SEGURIDAD: NO se coloca PII (email/name/product/audio) en la URL de éxito.
+    // Stripe añade {CHECKOUT_SESSION_ID}; success.html verifica el pago server-side
+    // y entrega la bienvenida. Nada sensible viaja en la URL.
 
     // CANCEL_URL: usamos el slug mapeado o generamos uno limpio como fallback
     const productSlug = PRODUCT_SLUG_MAP[productName] || productName
@@ -137,7 +130,7 @@ exports.handler = async (event) => {
             payment_method_types: ["card"],
             line_items: [{ price: priceId, quantity: 1 }],
             mode: "payment",
-            success_url: `${successUrl}&session_id={CHECKOUT_SESSION_ID}`,
+            success_url: `${successUrl}?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: cancelUrl,
             metadata,
             payment_intent_data: {

@@ -16,16 +16,14 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@400;500;600;700&display=swap">
+    </noscript>
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-
-    <!-- Design System -->
+        <!-- Design System -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/inversion.css">
 
     <style>
         /* ==========================================================================
@@ -651,19 +649,19 @@ body.la-calma-de-mama .science-visual {
     <header class="main-header" id="main-header">
         <div class="container">
             <a href="index.html" class="logo-container">
-                <img src="assets/images/logo.png" alt="Logo Entrenador Mental" class="logo-img">
+                <img src="assets/images/logo.png" alt="logo Entrenador Mental" class="logo-img">
                 <span class="logo-text">ENTRENADOR MENTAL</span>
             </a>
             <nav class="main-nav" id="main-nav">
                 <ul id="nav-list">
                     <li class="nav-dropdown" id="nav-programas">
                         <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                            Programas <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            Programas <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                         </button>
                         <div class="dropdown-menu" role="menu" aria-label="Programas">
-                            <a href="la-calma-de-mama.html" role="menuitem">La Calma de Mamá <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            <a href="pareja-ideal.html" role="menuitem">Pareja Ideal <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            <a href="mentoria.html" role="menuitem">Mentoría <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="la-calma-de-mama.html" role="menuitem">La Calma de Mamá <svg class="fa-svg fa-svg--right" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                            <a href="pareja-ideal.html" role="menuitem">Pareja Ideal <svg class="fa-svg fa-svg--right" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                            <a href="mentoria.html" role="menuitem">Mentoría <svg class="fa-svg fa-svg--right" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                         </div>
                     </li>
                     <li><a href="index.html#contacto">Contacto</a></li>
@@ -683,9 +681,11 @@ body.la-calma-de-mama .science-visual {
         <section class="hero">
             <canvas id="flow-canvas" aria-hidden="true"></canvas>
             <div class="hero-content">
-                <h1>La calma no se conquista.<br><em>Se deja de resistir.</em></h1>
-                <p class="subtitle">Deja de 'sobrevivir' a tus días y recupera tu calma natural. A través de Neuro-Alineación, reprogramas el estado de alerta para que tu situación diaria deje de agotarte y comiences a dirigirla con energía real.</p>
-                <a href="#detalles" class="cta-button">Inicia mi Neuro-Alineación</a>
+                <h1>No son "malos días" ni falta de paciencia.<br><em>Es tu sistema nervioso atrapado en un ciclo automático.</em></h1>
+                <p class="subtitle">Mientras intentes apagar el fuego con fuerza de voluntad, seguirás agotándote en el mismo sitio. El cambio no exige más esfuerzo; exige reprogramar el origen.</p>
+                <a href="#detalles" class="cta-button">Quiero recuperar mi calma</a>
+                <p class="hero-microproof" id="hero-microproof">Próximo inicio: lunes 30 de nov. · 4 clases en vivo por Zoom · Garantía 100%</p>
+              </div>
             </div>
             <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
         </section>
@@ -719,31 +719,114 @@ body.la-calma-de-mama .science-visual {
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Sientes que, sin importar cuánto descanses, tu mente sigue escaneando el entorno buscando el siguiente inconveniente por resolver?</span>
+                        <span class="question-text"><strong>Siento que, por más que descanse, mi mente no se apaga.</strong> Sigue escaneando la casa y el entorno buscando el siguiente problema por resolver, sin permitirme descansar ni un solo segundo en paz.</span>
                     </label>
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Tus reacciones ante las situaciones diarias te sorprenden por su intensidad, como si no tuvieras un "filtro" entre el evento y tu respuesta?</span>
+                        <span class="question-text"><strong>Mis reacciones con mis hijos o pareja me sorprenden por su intensidad.</strong> Siento que no tengo un filtro entre lo que pasa y mi respuesta; exploto y luego me carcome la culpa por haber perdido el control otra vez.</span>
                     </label>
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Has intentado mantener la calma mediante la fuerza de voluntad y has descubierto que es una batalla que siempre terminas perdiendo?</span>
+                        <span class="question-text"><strong>He intentado mantener la calma mediante la pura fuerza de voluntad.</strong> Y ya descubrí que es una batalla agotadora que siempre termino perdiendo, acabando frustrada y sintiéndome una mala madre.</span>
                     </label>
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Te preocupa que tu estado actual esté programando el futuro de tus hijos, repitiendo patrones que tú misma juraste no heredar?</span>
+                        <span class="question-text"><strong>Me aterroriza pensar que mi estado actual y mi ansiedad estén programando el futuro de mis hijos.</strong> Veo con pánico cómo repito exactamente los mismos patrones de gritos, control o silencio que yo misma juré nunca heredarles.</span>
                     </label>
                     <label class="quiz-item reveal">
                         <input type="checkbox" class="quiz-checkbox">
                         <span class="checkmark"></span>
-                        <span class="question-text">¿Estás cansada de "entender" por qué te sucede lo que te sucede, pero sentir que tu cuerpo reacciona igual ante la presión?</span>
+                        <span class="question-text"><strong>Estoy cansada de "entender" por qué me pasa lo que me pasa en teoría.</strong> Ya no me sirve de nada analizarlo en mi cabeza si mi cuerpo sigue reaccionando con la misma presión, taquicardia y desesperación ante el caos diario.</span>
                     </label>
                 </div>
-                <div class="text-center reveal" style="margin-top:3rem;">
+                                <div class="text-center reveal" style="margin-top:3rem;">
                     <a href="#detalles" class="cta-button">Sí, esto es para mí. Quiero empezar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             EVIDENCIAS — Carrusel scroll-snap
+             ================================================================= -->
+        <section id="evidencias" class="section">
+            <div class="container">
+                <div class="section-title reveal">
+                    <h2>Capturas de Nueva Realidad</h2>
+                </div>
+            </div>
+
+            <div class="wa-carousel" role="region" aria-label="Testimonios de clientes">
+                <div class="wa-track">
+
+                    <!-- TESTIMONIO 1 · Paula · 17:58 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">PA</span>
+                            <span class="wa-name">Paula · CDMX</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Sí, y no sé qué pasó hoy pero el caos de la mañana me dio risa en lugar de darme el microinfarto de siempre. Siento que tengo un botón de paz que antes no existía. Qué alivio!<span class="wa-time-inline">17:58</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 2 · Anónima · 21:26 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">A</span>
+                            <span class="wa-name">Anónima</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Te juro que pensé que esto sería otra cosa teórica, pero se apagó el piloto automático y por primera vez en meses llegué a la noche sin sentir que me pasó un camión por encima. Gracias!<span class="wa-time-inline">21:26</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 3 · Anónima · 13:02 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">DA</span>
+                            <span class="wa-name">Dana · CDMX</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Ayer tuve una situación que antes me hubiera arruinado el día, y simplemente no me enganché. Es como si mi mente hubiera decidido que eso ya no es relevante. Es maravilloso tener ese control!<span class="wa-time-inline">13:02</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 4 · Anónima · 14:22 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">LE</span>
+                            <span class="wa-name">Leslie · CDMX</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Lo que más me pesaba era pensar que les estaba arruinando la infancia a mis hijos con mis reacciones. Tomar el control de mi estado interno cambió el ambiente de la casa por completo. Ya no grito a la primera, es como si ahora tuviera paciencia de sobra. ¡Gracias de verdad!<span class="wa-time-inline">14:22</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 5 · Anónima · 20:36 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">YO</span>
+                            <span class="wa-name">Yolanda · GDL</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Dudé en pagar el curso porque sentía que era como todos los cursos que había tomado, pero se pagó solo el primer día. Simplemente rompí el ciclo del estrés en una situación familiar pesadísima. Es la mejor inversión que he hecho en mi salud mental y en mi paz.<span class="wa-time-inline">20:36</span></p>
+                        </div>
+                    </article>
+
+                    <!-- TESTIMONIO 6 · Anónima · 13:01 -->
+                    <article class="wa-card">
+                        <header class="wa-head">
+                            <span class="wa-avatar" aria-hidden="true">MA</span>
+                            <span class="wa-name">Mariana · MTY</span>
+                        </header>
+                        <div class="wa-body">
+                            <p class="wa-bubble">Yo estaba muy escéptica porque ya había probado de todo, terapias, apps de meditación, manuales de maternidad, mentales y espirituales. Entender cómo rige mi programación y aplicar el reset cambió mi cuerpo. Por primera vez en años duermo y siento que descanso plenamente, sin la mandíbula apretada todo el día.<span class="wa-time-inline">13:01</span></p>
+                        </div>
+                    </article>
+
                 </div>
             </div>
         </section>
@@ -782,7 +865,7 @@ body.la-calma-de-mama .science-visual {
                     <!-- FASE 2 — tarjeta derecha (even) -->
                     <div class="process-item reveal">
                         <div class="process-content">
-                            <h4>Fase 2 — El Reset (Selección)</h4>
+                            <h4>Fase 2 — La interrupción (Selección)</h4>
                             <p>El poder de pausar. Aprendes a interrumpir el patrón automático y <span class="accent">seleccionas</span> conscientemente una configuración mental diferente en tiempo real. Tú tomas el control del interruptor.</p>
                         </div>
                         <div class="process-node">
@@ -910,7 +993,7 @@ body.la-calma-de-mama .science-visual {
                 </div><!-- /.benefits-mosaic -->
 
                 <div class="text-center reveal" style="margin-top:3.5rem;">
-                    <a href="#detalles" class="cta-button">Quiero seleccionar esta realidad</a>
+                    <a href="#detalles" class="cta-button">Recuperar mi calma</a>
                 </div>
             </div>
         </section>
@@ -950,75 +1033,7 @@ body.la-calma-de-mama .science-visual {
             </div>
         </section>
 
-        <!-- =================================================================
-     EVIDENCIAS — Carrusel infinito corregido
-     ================================================================= -->
-<section id="evidencias" class="section">
-    <div class="container">
-        <div class="section-title reveal">
-            <h2>Capturas de Nueva Realidad</h2>
-        </div>
-    </div>
-    
-    <style>
-        /* Asegura un carrusel infinito sin saltos */
-        .carousel-container {
-            overflow: hidden;
-            width: 100%;
-            position: relative;
-        }
-        .testimonial-track {
-            display: flex;
-            gap: 20px;
-            width: max-content;
-            animation: scrollInfinite 35s linear infinite;
-        }
-        /* Pausa al hover para mejor usabilidad */
-        .testimonial-track:hover {
-            animation-play-state: paused;
-        }
-        @keyframes scrollInfinite {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                /* Mueve exactamente la mitad del ancho total (porque duplicamos el contenido) */
-                transform: translateX(-50%);
-            }
-        }
-        .whatsapp-card {
-            flex-shrink: 0;
-            width: 300px; /* Ajusta según tu diseño */
-            /* El resto de estilos ya están en tu CSS principal */
-        }
-        @media (max-width: 768px) {
-            .whatsapp-card {
-                width: 260px;
-            }
-            .testimonial-track {
-                gap: 16px;
-            }
-        }
-    </style>
-
-    <div class="carousel-container">
-        <div class="testimonial-track">
-            <!-- Conjunto 1 (original) -->
-            <div class="whatsapp-card"><div class="chat-bubble"><p>Sí, y no sé qué pasó hoy pero el caos de la mañana me dio risa en lugar de darme el microinfarto de siempre. Siento que tengo un botón de paz que antes no existía. Qué alivio!</p><span class="chat-time">17:58 ✓✓</span></div></div>
-            <div class="whatsapp-card"><div class="chat-bubble"><p>Te juro que pensé que esto sería otra cosa teórica, pero se apagó el piloto automático y por primera vez en meses llegué a la noche sin sentir que me pasó un camión por encima. Gracias!</p><span class="chat-time">21:26 ✓✓</span></div></div>
-            <div class="whatsapp-card"><div class="chat-bubble"><p>Ayer tuve una situación que antes me hubiera arruinado el día, y simplemente no me enganché. Es como si mi mente hubiera decidido que eso ya no es relevante. Es maravilloso tener ese control!</p><span class="chat-time">13:02 ✓✓</span></div></div>
-            
-            <!-- Conjunto 2 (duplicado para bucle infinito) -->
-            <div class="whatsapp-card"><div class="chat-bubble"><p>Sí, y no sé qué pasó hoy pero el caos de la mañana me dio risa en lugar de darme el microinfarto de siempre. Siento que tengo un botón de paz que antes no existía. Qué alivio!</p><span class="chat-time">17:58 ✓✓</span></div></div>
-            <div class="whatsapp-card"><div class="chat-bubble"><p>Te juro que pensé que esto sería otra cosa teórica, pero se apagó el piloto automático y por primera vez en meses llegué a la noche sin sentir que me pasó un camión por encima. Gracias!</p><span class="chat-time">21:26 ✓✓</span></div></div>
-            <div class="whatsapp-card"><div class="chat-bubble"><p>Ayer tuve una situación que antes me hubiera arruinado el día, y simplemente no me enganché. Es como si mi mente hubiera decidido que eso ya no es relevante. Es maravilloso tener ese control!</p><span class="chat-time">13:02 ✓✓</span></div></div>
-            
-            <!-- (Opcional) Puedes agregar un tercer conjunto para más fluidez en pantallas muy anchas, pero con dos basta -->
-        </div>
-    </div>
-</section>
-
-        <!-- =================================================================
+                <!-- =================================================================
              FILTRO
              ================================================================= -->
         <section id="filtro" class="section section-dark">
@@ -1043,31 +1058,31 @@ body.la-calma-de-mama .science-visual {
 
                         <ul class="benefits-list-enhanced">
                             <li>
-                                <i class="fas fa-video"></i>
+                                <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 10l6-3v10l-6-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 <div>
                                     <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">4 Clases en Vivo (90 min)</strong>
                                     <span>Vía Zoom, enfocadas en profundizar la técnica.</span>
                                 </div>
                             </li>
                             <li>
-                                <i class="fas fa-shield-alt"></i>
+                                <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 <div>
                                     <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Espacio de Confianza Absoluta</strong>
                                     <span>Experiencia 100% segura. Las clases <strong>no se graban</strong>.</span>
                                 </div>
                             </li>
                             <li>
-                                <i class="fas fa-headphones"></i>
+                                <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 <div>
                                     <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Kit de Reprogramación</strong>
                                     <span>2 audios (20 min) y material de práctica semanal.</span>
                                 </div>
                             </li>
                             <li>
-                                <i class="fas fa-user-astronaut"></i>
+                                <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 22v-3a7 7 0 0114 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 <div>
-                                    <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Acompañamiento Directo</strong>
-                                    <span>Estaré presente para guiarte durante todo el proceso.</span>
+                                    <strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Acompañamiento entre clases</strong>
+                                    <span>Estaré presente para guiarte en un grupo privado durante todo el proceso.</span>
                                 </div>
                             </li>
                         </ul>
@@ -1078,22 +1093,32 @@ body.la-calma-de-mama .science-visual {
                             <div id="calendario-render" class="dates-grid"></div>
                         </div>
 
-                        <!-- GARANTÍA -->
-                        <div style="border:1px solid var(--border);padding:20px;border-radius:var(--radius-md);margin-top:2rem;background:rgba(255,255,255,0.02);">
-                            <h4 style="color:var(--text-primary);margin-bottom:8px;font-size:1rem;">Garantía de Resultados</h4>
-                            <p style="font-size:0.9rem;color:var(--text-secondary);margin:0;line-height:1.6;">
-                                Si después de la primera clase sientes que este proceso no es para ti, te devolvemos el 100% de tu inversión. Sin preguntas.
+                        <!-- GARANTIA — protagonista con glow -->
+                        <div class="garantia-destacada">
+                            <div class="garantia-destacada__head">
+                                <span class="garantia-destacada__icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                                </span>
+                                <h4 class="garantia-destacada__title">Garantía 100%</h4>
+                            </div>
+                            <p class="garantia-destacada__text">
+                                Si después de la primera clase piensas que este proceso no es para ti, te devolvemos el 100% de tu inversión. Sin preguntas.
                             </p>
                         </div>
                     </div>
 
                     <!-- COLUMNA DERECHA: FORMULARIO -->
                     <div class="payment-right reveal">
-                        <!-- PRECIO -->
-                        <div class="price-display" style="margin-bottom:24px;text-align:center;">
-                            <span style="display:block;font-size:0.9rem;color:var(--text-muted);margin-bottom:5px;">Inversión Total</span>
-                            <span style="font-family:var(--font-display);font-size:3rem;font-weight:300;color:var(--text-accent);line-height:1;">$2,997</span>
-                            <span style="font-size:1rem;color:var(--text-secondary);"> MXN</span>
+                        <!-- PRECIO — ancla de lista + preventa -->
+                        <div class="precio-ancla">
+                            <span class="precio-ancla__label">Precio de lista</span>
+                            <span class="precio-ancla__lista">$4,500</span>
+                            <div class="precio-ancla__actual">
+                                <span class="precio-ancla__numero">$2,997</span>
+                                <span class="precio-ancla__moneda">MXN</span>
+                            </div>
+                            <span class="precio-ancla__badge precio-ancla__badge--texto">Preventa</span>
+                            <span class="precio-ancla__msi">o <strong>3 × $999 MXN</strong> con tarjeta de crédito</span>
                         </div>
 
                         <!-- BONUS -->
@@ -1103,7 +1128,7 @@ body.la-calma-de-mama .science-visual {
                                 <strong style="color:var(--text-primary);">Al inscribirte ahora</strong> recibes acceso inmediato a tu <strong style="color:var(--text-primary);">Protocolo de Sincronicidad Cerebral</strong>.
                                 Un audio binaural de ingeniería sonora que comienza a modular tu sistema nervioso.
                                 <span style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;color:var(--text-primary);">
-                                    <i class="fas fa-headphones" aria-hidden="true"></i>
+                                    <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M3 18v-6a9 9 0 0118 0v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                                 </span>
                             </p>
                         </div>
@@ -1116,30 +1141,40 @@ body.la-calma-de-mama .science-visual {
 
                             <div class="form-group">
                                 <label for="name">Nombre Completo</label>
-                                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Tu nombre completo" minlength="3" maxlength="80" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+">
+                                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Tu nombre completo" minlength="3" maxlength="50" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+">
                             </div>
                             <div class="form-group">
                                 <label for="email">Correo Electrónico</label>
                                 <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@correo.com">
                             </div>
-                            <div class="form-group">
+                                                        <div class="form-group">
     <label for="whatsapp">WhatsApp (con clave de país)</label>
-    <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" maxlength="15">
+    <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" maxlength="18" placeholder="+52 55 1234 5678" inputmode="tel">
 </div>
 
-                            <button type="submit" id="submit-payment-btn" class="cta-button large">Recuperar mi centro</button>
+                                                        <button type="submit" id="submit-payment-btn" class="cta-button large">Recuperar mi calma</button>
                         </form>
 
-                        <div class="payment-methods" aria-label="Métodos de pago aceptados">
-                            <i class="fab fa-cc-visa" aria-hidden="true" title="Visa"></i>
-                            <i class="fab fa-cc-mastercard" aria-hidden="true" title="Mastercard"></i>
-                            <i class="fas fa-building-columns" aria-hidden="true" title="Transferencia"></i>
+                        <!-- BOTÓN SECUNDARIO — WhatsApp (atención personal) -->
+                        <a href="https://wa.me/525525049060?text=Hola,%20tengo%20una%20duda%20sobre%20La%20Calma%20de%20Mam%C3%A1." target="_blank" rel="noopener" class="btn-whatsapp-secundario">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <span class="btn-whatsapp-secundario__text">
+                                <span class="btn-whatsapp-secundario__title">¿Tienes alguna duda?</span>
+                                <span class="btn-whatsapp-secundario__sub">Escríbenos por WhatsApp</span>
+                            </span>
+                        </a>
+
+
+                                                <div class="payment-methods" aria-label="Métodos de pago aceptados">
+                                                        <svg class="pay-badge" role="img" aria-label="Visa" viewBox="0 0 40 16" width="40" height="16"><text x="20" y="13" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" font-style="italic" fill="currentColor" letter-spacing="0.5">VISA</text></svg>
+                            <svg class="pay-badge" role="img" aria-label="Mastercard" viewBox="0 0 34 20" width="34" height="20"><circle cx="13" cy="10" r="9" fill="#EB001B"/><circle cx="21" cy="10" r="9" fill="#F79E1B"/><path d="M17 3.2a9 9 0 000 13.6 9 9 0 000-13.6z" fill="#FF5F00"/></svg>
+                            <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 3l9 5v2H3V8l9-5zM5 10v7M10 10v7M14 10v7M19 10v7M3 20h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             <span>Transferencia</span>
                         </div>
 
                         <div style="text-align:center;margin-top:15px;">
                             <p style="font-size:0.75rem;color:var(--text-muted);">
-                                <i class="fas fa-lock" style="color:var(--text-accent);"></i> Pago 100% seguro
+                                <svg class="fa-svg" style="color:var(--text-accent);" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> Pago 100% seguro
                             </p>
                         </div>
                     </div><!-- /.payment-right -->
@@ -1156,14 +1191,14 @@ body.la-calma-de-mama .science-visual {
     <footer class="main-footer">
         <div class="container">
             <div class="footer-content">
-                <p><a href="index.html">← Volver a Inicio</a></p>
+                <p><a href="index.html">← Volver a Inicio</a></p>
             </div>
         </div>
     </footer>
 
     <!-- WhatsApp Float -->
     <a href="https://wa.me/525525049060" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <i class="fab fa-whatsapp"></i>
+        <svg class="fa-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
 
     <!-- =================================================================
@@ -1183,7 +1218,7 @@ body.la-calma-de-mama .science-visual {
                 Si algún detalle de la plataforma te generó duda, o si prefieres confirmar tu lugar con un especialista, estamos aquí para acompañarte a terminar tu proceso.
             </p>
             <a href="https://wa.me/525525049060?text=Hola,%20estuve%20a%20punto%20de%20inscribirme%20y%20necesito%20ayuda." target="_blank" class="cta-button large allow-wrap" style="background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 15px rgba(37,211,102,0.3);">
-                <i class="fab fa-whatsapp cta-icon" style="font-size:1.2rem;"></i>
+                <svg class="fa-svg cta-icon" style="font-size:1.2rem;" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 Hablar con un asesor
             </a>
         </div>
@@ -1220,9 +1255,9 @@ body.la-calma-de-mama .science-visual {
             // =====================================================================
             const HORARIO_VISIBLE = "08:00 PM (CDMX)";
             const CONFIG_FECHAS = [
-                { dia: "Lunes 14 de Septiembre",   hora: HORARIO_VISIBLE, estado: "lleno",      textoBadge: "Cupo Lleno"      },
-                { dia: "Viernes 09 de Octubre",  hora: HORARIO_VISIBLE, estado: "lleno",      textoBadge: "Cupo Lleno"      },
-                { dia: "Lunes 12 de Octubre",   hora: HORARIO_VISIBLE, estado: "disponible", textoBadge: "Últimos lugares" }
+                { dia: "Lunes 02 de Noviembre",   hora: HORARIO_VISIBLE, estado: "lleno",      textoBadge: "Cupo Lleno"      },
+                { dia: "Viernes 27 de Noviembre",  hora: HORARIO_VISIBLE, estado: "lleno",      textoBadge: "Cupo Lleno"      },
+                { dia: "Lunes 30 de Noviembre",   hora: HORARIO_VISIBLE, estado: "disponible", textoBadge: "Últimos lugares" }
             ];
 
             // =====================================================================
@@ -1436,100 +1471,7 @@ body.la-calma-de-mama .science-visual {
     </script>
 
 
-    <!-- intl-tel-input CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.0.0/build/css/intlTelInput.css">
-    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.0.0/build/js/intlTelInput.min.js"></script>
-
-    <!-- form-validation.js: cargado con shim para bloquear iti externo -->
-    <script>
-        /* Shim: interceptar intlTelInput ANTES de que form-validation.js lo use.
-           Guardamos el constructor real y devolvemos una instancia sin utilsScript. */
-        (function() {
-            function shimITI() {
-                if (typeof intlTelInput === 'undefined') { setTimeout(shimITI, 30); return; }
-                if (window.__itiShimmed) return;
-                window.__itiShimmed = true;
-                const _real = intlTelInput;
-                window.intlTelInput = function(el, opts) {
-                    /* Forzar siempre: sin utilsScript, sin validación */
-                    delete opts.utilsScript;
-                    opts.initialCountry = opts.initialCountry || 'mx';
-                    return _real(el, opts);
-                };
-                /* Copiar propiedades estáticas (getInstance, etc.) */
-                Object.keys(_real).forEach(k => { window.intlTelInput[k] = _real[k]; });
-            }
-            shimITI();
-        })();
-    </script>
+        <!-- Validación del formulario — fuente única, sin dependencias externas -->
     <script src="js/form-validation.js"></script>
-
-    <!-- intl-tel-input: control total, sin validación de formato -->
-    <style>
-        .iti { display: block !important; width: 100% !important; position: relative !important; }
-        #whatsapp { width: 100% !important; box-sizing: border-box !important;
-                    padding-left: 52px !important; height: 48px !important; line-height: normal !important; }
-        /* Suprimir cualquier color de validación que inyecte iti o form-validation.js */
-        #whatsapp,
-        #whatsapp:focus,
-        #whatsapp.iti__tel-input,
-        .iti--invalid #whatsapp,
-        .iti--valid   #whatsapp,
-        #inscription-form #whatsapp:invalid,
-        #inscription-form #whatsapp:valid {
-            border-color: inherit !important;
-            box-shadow: none !important;
-            outline: none !important;
-            color: inherit !important;
-        }
-        /* Ocultar el mensaje de error nativo del browser y el de iti */
-        #whatsapp::-webkit-validation-bubble-message { display: none !important; }
-        .iti__error-message, .iti__valid-message { display: none !important; }
-    </style>
-    <script>
-        (function() {
-            /* Interceptar intlTelInput antes de que form-validation.js lo llame */
-            function setupITI() {
-                const input = document.getElementById('whatsapp');
-                if (!input || typeof intlTelInput === 'undefined') {
-                    setTimeout(setupITI, 50); return;
-                }
-
-                /* Destruir TODAS las instancias previas (la de form-validation.js incluida) */
-                const allInstances = [window._itiInstance, input._iti,
-                    intlTelInput.getInstance ? intlTelInput.getInstance(input) : null];
-                allInstances.forEach(inst => { if (inst) try { inst.destroy(); } catch(e){} });
-
-                /* Crear instancia limpia: solo bandera + dropdown, cero validación */
-                const iti = intlTelInput(input, {
-                    initialCountry: 'mx',
-                    preferredCountries: ['mx', 'us', 'co', 'ar', 'es']
-                    /* SIN utilsScript = sin validación de formato, sin rojo, sin verde */
-                });
-                window._itiInstance = iti;
-
-                /* Eliminar clases de error/válido en cada evento del input */
-                ['input','change','blur','focus','keyup','keydown'].forEach(ev => {
-                    input.addEventListener(ev, () => {
-                        input.classList.remove('iti__tel-input--invalid',
-                                               'iti__tel-input--valid',
-                                               'error', 'valid', 'is-invalid', 'is-valid');
-                        input.style.borderColor = '';
-                        input.style.boxShadow   = '';
-                        input.style.color       = '';
-                        /* Quitar también clases que form-validation.js pueda añadir al .iti wrapper */
-                        const wrapper = input.closest('.iti');
-                        if (wrapper) {
-                            wrapper.classList.remove('iti--invalid','iti--valid','error','valid');
-                        }
-                    }, true); /* capture:true para correr ANTES de form-validation.js */
-                });
-            }
-
-            /* Correr inmediatamente Y cuando el DOM esté listo, para capturar ambos casos */
-            setupITI();
-            document.addEventListener('DOMContentLoaded', setupITI);
-        })();
-    </script>
 </body>
 </html>

@@ -1,338 +1,252 @@
 /**
- * Form Validation Script
- * Proporciona validaciones estrictas para nombres y teléfonos con intl-tel-input
- * Integración con intl-tel-input CDN
+ * form-validation.js — Validación de formulario (Opción C, sin dependencias)
+ * ---------------------------------------------------------------------------
+ * Fuente única de verdad para la validación del formulario de inscripción.
+ * NO depende de intl-tel-input ni de ningún CDN. Sin shims, sin parches.
+ *
+ * Campos:
+ *   #name      → solo letras y espacios (3–50)
+ *   #email     → formato de correo
+ *   #whatsapp  → teléfono con código de país (+52 por defecto), se normaliza
+ *                a E.164 (+521XXXXXXXXXX) antes de enviar a Stripe/CRM.
+ *
+ * Expone:
+ *   window.getNormalizedWhatsapp() → número E.164 listo para enviar
  */
-
-(function() {
+(function () {
   'use strict';
 
   // =========================================================================
   // CONFIGURACIÓN
   // =========================================================================
-  const CONFIG = {
+  var CONFIG = {
     nameMinLength: 3,
     nameMaxLength: 50,
-    nameRegex: /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]*$/, // Solo letras, espacios y acentos
-    errorColor: '#e53e3e', // Rojo sutil
-    errorMessage: {
-      name: 'El nombre debe contener solo letras (3-50 caracteres)',
-      whatsapp: 'Por favor ingresa un número de teléfono válido'
-    }
+    nameRegex: /^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]*$/,
+    dialMin: 10,
+    dialMax: 15,
+    defaultPrefix: '+52 ',
+    errorColor: '#e53e3e'
   };
 
   // =========================================================================
   // INICIALIZACIÓN
   // =========================================================================
   function initializeFormValidation() {
-    const form = document.getElementById('inscription-form');
-    
-    if (!form) {
-      console.warn('Formulario #inscription-form no encontrado');
-      return;
+    // Soporta varios formularios: inscripción (con email) y aplicación (sin email).
+    // El criterio es que existan #name y #whatsapp dentro del form.
+    var forms = [
+      document.getElementById('inscription-form'),
+      document.getElementById('mentoria-application-form')
+    ].filter(Boolean);
+
+    if (!forms.length) return;
+
+    forms.forEach(setupForm);
+  }
+
+  function setupForm(form) {
+    var nameInput     = form.querySelector('#name');
+    var emailInput    = form.querySelector('#email'); // opcional (mentoría no lo tiene)
+    var whatsappInput = form.querySelector('#whatsapp');
+
+    if (!nameInput || !whatsappInput) return;
+
+    // Prefijo por defecto +52 si el campo está vacío
+    if (!whatsappInput.value.trim()) {
+      whatsappInput.value = CONFIG.defaultPrefix;
     }
 
-    const nameInput = form.querySelector('#name');
-    const emailInput = form.querySelector('#email');
-    let whatsappInput = form.querySelector('#whatsapp');
-    const submitBtn = form.querySelector('#submit-payment-btn');
-
-    if (!nameInput || !emailInput || !whatsappInput) {
-      console.warn('Campos de formulario no encontrados');
-      return;
-    }
-
-    // Inicializar intl-tel-input si está disponible
-    if (typeof intlTelInput !== 'undefined') {
-      const whatsappIti = initIntlTelInput(whatsappInput);
-      whatsappInput = form.querySelector('#whatsapp');
-      whatsappInput._iti = whatsappIti;
-    } else {
-      console.warn('intl-tel-input no cargado. Asegúrate de incluir el CDN.');
-    }
-
-    // Event listeners para validación en tiempo real
-    nameInput.addEventListener('blur', () => validateName(nameInput));
-    nameInput.addEventListener('input', () => {
+    // ---- Nombre ----
+    nameInput.addEventListener('input', function () {
       sanitizeName(nameInput);
-      validateName(nameInput);
+      validateName(nameInput, true); // modo "suave": no molesta mientras escribe
+    });
+    nameInput.addEventListener('blur', function () {
+      validateName(nameInput, false);
     });
 
-    whatsappInput.addEventListener('blur', () => validateWhatsapp(whatsappInput));
-    whatsappInput.addEventListener('input', () => validateWhatsapp(whatsappInput));
-
-    // Validar al enviar el formulario
-    form.addEventListener('submit', (e) => handleFormSubmit(e, form, nameInput, whatsappInput));
-  }
-
-  // =========================================================================
-  // INICIALIZACIÓN DE INTL-TEL-INPUT
-  // =========================================================================
-  function initIntlTelInput(whatsappInput) {
-    // Evitar reinicializar si ya está envuelto
-    const existingWrapper = whatsappInput.closest('#iti-wrapper');
-    if (existingWrapper) {
-      return window.intlTelInput(whatsappInput);
+    // ---- Email (si existe) ----
+    if (emailInput) {
+      emailInput.addEventListener('blur', function () {
+        validateEmail(emailInput);
+      });
     }
 
-    // Crear wrapper para intl-tel-input
-    const telInputWrapper = document.createElement('div');
-    telInputWrapper.id = 'iti-wrapper';
-    
-    // Reemplazar el input original
-    whatsappInput.parentElement.replaceChild(telInputWrapper, whatsappInput);
-    
-    // Crear nuevo input dentro del wrapper
-    const newInput = document.createElement('input');
-    newInput.type = 'tel';
-    newInput.id = 'whatsapp';
-    newInput.name = 'whatsapp';
-    newInput.placeholder = '+52 (555) 000-0000';
-    newInput.required = true;
-    newInput.autocomplete = 'tel';
-    
-    // Copiar clases del input original
-    newInput.className = whatsappInput.className;
-    newInput.setAttribute('aria-label', 'WhatsApp');
-    
-    telInputWrapper.appendChild(newInput);
-
-    // Inicializar intl-tel-input
-    const iti = window.intlTelInput(newInput, {
-      initialCountry: 'mx', // México por defecto
-      preferredCountries: ['mx', 'us', 'ar', 'co', 'es'],
-      allowDropdown: true,
-      separateDialCode: true,
-      autoHideDialCode: false,
-      nationalMode: false,
-      dropdownContainer: document.body,
-      utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@24.0.0/build/js/utils.js',
-      formatOnDisplay: true,
-      autoPlaceholder: 'polite'
+    // ---- WhatsApp ----
+    whatsappInput.addEventListener('input', function () {
+      sanitizePhone(whatsappInput);
+      validatePhone(whatsappInput, true);
+    });
+    whatsappInput.addEventListener('blur', function () {
+      validatePhone(whatsappInput, false);
     });
 
-    // Detectar país por IP en background (opcional)
-    if (typeof fetch !== 'undefined') {
-      fetch('https://ipapi.co/json/')
-        .then(res => res.json())
-        .then(data => {
-          if (data.country_code) {
-            iti.setCountry(data.country_code.toLowerCase());
-          }
-        })
-        .catch(() => {
-          // Silenciosamente fallar si no se puede detectar
-          console.debug('No se pudo detectar país por IP');
-        });
-    }
+    // ---- Submit (validación final, corre ANTES del handler de pago) ----
+    form.addEventListener('submit', function (e) {
+      var ok =
+        validateName(nameInput, false) &&
+        validatePhone(whatsappInput, false) &&
+        (emailInput ? validateEmail(emailInput) : true);
 
-    // Asegurar que el campo muestre +52 si no hay valor inicial
-    if (!newInput.value.trim()) {
-      newInput.value = '+52 ';
-    }
-
-    // Actualizar el atributo data-country cuando cambia
-    newInput.addEventListener('countrychange', () => {
-      const countryData = iti.getSelectedCountryData();
-      newInput.dataset.country = countryData.iso2;
-      newInput.dataset.dialCode = countryData.dialCode;
-    });
-
-    return iti;
-  }
-
-  // =========================================================================
-  // VALIDACIÓN DE NOMBRE
-  // =========================================================================
-  function sanitizeName(nameInput) {
-    let value = nameInput.value;
-    
-    // Remover números
-    value = value.replace(/\d/g, '');
-    
-    // Remover caracteres especiales (excepto espacios)
-    value = value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '');
-    
-    // Limitar espacios múltiples consecutivos
-    value = value.replace(/\s+/g, ' ');
-    
-    // Truncar a máximo de caracteres si es necesario
-    if (value.length > CONFIG.nameMaxLength) {
-      value = value.substring(0, CONFIG.nameMaxLength);
-    }
-    
-    nameInput.value = value;
-  }
-
-  function validateName(nameInput) {
-    const value = nameInput.value.trim();
-    const errorContainer = getOrCreateErrorContainer(nameInput, 'name-error');
-
-    // Validaciones
-    if (value.length === 0) {
-      showError(nameInput, errorContainer, 'El nombre es requerido');
-      return false;
-    }
-
-    if (value.length < CONFIG.nameMinLength) {
-      showError(nameInput, errorContainer, `Mínimo ${CONFIG.nameMinLength} caracteres`);
-      return false;
-    }
-
-    if (value.length > CONFIG.nameMaxLength) {
-      showError(nameInput, errorContainer, `Máximo ${CONFIG.nameMaxLength} caracteres`);
-      return false;
-    }
-
-    if (!CONFIG.nameRegex.test(value)) {
-      showError(nameInput, errorContainer, 'Solo se permiten letras y espacios');
-      return false;
-    }
-
-    if (/\d/.test(value)) {
-      showError(nameInput, errorContainer, 'El nombre no puede contener números');
-      return false;
-    }
-
-    clearError(nameInput, errorContainer);
-    return true;
-  }
-
-  // =========================================================================
-  // VALIDACIÓN DE WHATSAPP
-  // =========================================================================
-  function validateWhatsapp(whatsappInput) {
-    const errorContainer = getOrCreateErrorContainer(whatsappInput, 'whatsapp-error');
-    const itiWrapper = document.getElementById('iti-wrapper');
-    
-    // Si intl-tel-input está inicializado
-    if (itiWrapper && typeof intlTelInput !== 'undefined') {
-      const existingInstance = window.intlTelInputGlobals && window.intlTelInputGlobals.getInstance
-        ? window.intlTelInputGlobals.getInstance(whatsappInput)
-        : null;
-      const itiInstance = whatsappInput._iti || existingInstance || window.intlTelInput(whatsappInput);
-      
-      if (!itiInstance || !itiInstance.isValidNumber()) {
-        showError(whatsappInput, errorContainer, 'Número de teléfono inválido para el país seleccionado');
+      if (!ok) {
+        e.preventDefault();
+        e.stopImmediatePropagation(); // evita que otro listener envíe con data sucia
+        var firstBad = form.querySelector('[aria-invalid="true"]');
+        if (firstBad) {
+          firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstBad.focus();
+        }
         return false;
       }
 
-      // Obtener el número en formato E.164 para enviar a Stripe/Correo
-      const internationalNumber = itiInstance.getNumber(intlTelInputUtils.numberFormat.E164);
-      whatsappInput.dataset.internationalFormat = internationalNumber;
-      
-      clearError(whatsappInput, errorContainer);
+      // Normalizar a E.164 justo antes de que el handler de pago lea el valor
+      whatsappInput.value = toE164(whatsappInput.value);
       return true;
-    }
+    }, true); // capture: true para correr antes del listener de pago
+  }
 
-    // Fallback si intl-tel-input no está disponible
-    const value = whatsappInput.value.trim();
-    if (!value) {
-      showError(whatsappInput, errorContainer, 'El teléfono es requerido');
-      return false;
-    }
+  // =========================================================================
+  // NOMBRE
+  // =========================================================================
+  function sanitizeName(input) {
+    var v = input.value
+      .replace(/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]/g, '') // solo letras/espacios (sin números)
+      .replace(/\s+/g, ' ');                     // colapsa espacios múltiples
+    if (v.length > CONFIG.nameMaxLength) v = v.substring(0, CONFIG.nameMaxLength);
+    input.value = v;
+  }
 
-    // Validación básica: debe tener entre 10-15 dígitos
-    const digitsOnly = value.replace(/\D/g, '');
-    if (digitsOnly.length < 10 || digitsOnly.length > 15) {
-      showError(whatsappInput, errorContainer, 'El formato de teléfono no es válido');
-      return false;
+  function validateName(input, soft) {
+    var v = input.value.trim();
+    if (!v) return fail(input, 'El nombre es requerido', soft);
+    if (v.length < CONFIG.nameMinLength) {
+      return fail(input, 'Mínimo ' + CONFIG.nameMinLength + ' caracteres', soft);
     }
-
-    clearError(whatsappInput, errorContainer);
+    if (v.length > CONFIG.nameMaxLength) {
+      return fail(input, 'Máximo ' + CONFIG.nameMaxLength + ' caracteres', soft);
+    }
+    if (!CONFIG.nameRegex.test(v)) {
+      return fail(input, 'Solo se permiten letras y espacios', soft);
+    }
+    clearError(input);
     return true;
   }
 
   // =========================================================================
-  // MANEJO DE ERRORES VISUALES
+  // EMAIL
   // =========================================================================
-  function getOrCreateErrorContainer(input, errorId) {
-    let errorContainer = input.nextElementSibling;
-    
-    if (!errorContainer || !errorContainer.classList.contains('form-error')) {
-      errorContainer = document.createElement('div');
-      errorContainer.id = errorId;
-      errorContainer.className = 'form-error';
-      errorContainer.style.cssText = `
-        display: none;
-        font-size: 0.75rem;
-        color: #e53e3e;
-        margin-top: 4px;
-        font-weight: 500;
-        letter-spacing: 0.02em;
-      `;
-      input.parentElement.appendChild(errorContainer);
+  function validateEmail(input) {
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // requiere algo@algo.dominio(2+)
+    var v = input.value.trim();
+    if (!v) return fail(input, 'El correo es requerido', false);
+    if (!re.test(v)) return fail(input, 'Ingresa un correo válido', false);
+    clearError(input);
+    return true;
+  }
+
+  // =========================================================================
+  // WHATSAPP
+  // =========================================================================
+  // Permite: dígitos, espacios, guiones, paréntesis y un + inicial.
+  function sanitizePhone(input) {
+    var v = input.value.replace(/[^\d+\s\-()]/g, '');
+    v = v.replace(/(?!^)\+/g, ''); // solo un + y únicamente al inicio
+    input.value = v;
+  }
+
+  function digitCount(v) {
+    return v.replace(/\D/g, '').length;
+  }
+
+  function validatePhone(input, soft) {
+    var v = input.value.trim();
+    if (!v || v === '+2' || v === '+52') {
+      return fail(input, 'El teléfono es requerido', soft);
     }
-    
-    return errorContainer;
+    if (v.charAt(0) !== '+') {
+      return fail(input, 'Incluye el código de país (ej. +52)', soft);
+    }
+    var d = digitCount(v);
+    if (d < CONFIG.dialMin) {
+      return fail(input, 'Número demasiado corto (' + d + '/' + CONFIG.dialMin + ' dígitos)', soft);
+    }
+    if (d > CONFIG.dialMax) {
+      return fail(input, 'Número demasiado largo (máx ' + CONFIG.dialMax + ' dígitos)', soft);
+    }
+    clearError(input);
+    return true;
   }
 
-  function showError(input, errorContainer, message) {
-    errorContainer.textContent = message;
-    errorContainer.style.display = 'block';
-    
-    // Añadir clase de error al input
+  // Convierte "+52 55 1234 5678" → "+525512345678" (solo + y dígitos)
+  function toE164(v) {
+    return '+' + v.replace(/\D/g, '');
+  }
+
+  // =========================================================================
+  // ESTADO VISUAL / ACCESIBILIDAD
+  // =========================================================================
+  function getErrorEl(input) {
+    var id = (input.id || 'field') + '-error';
+    var el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('div');
+      el.id = id;
+      el.className = 'form-error';
+      el.setAttribute('role', 'alert');
+      el.style.cssText =
+        'display:none;font-size:0.75rem;color:' + CONFIG.errorColor +
+        ';margin-top:4px;font-weight:500;letter-spacing:0.02em;';
+      var anchor = input.closest('.form-group') || input.parentElement;
+      anchor.appendChild(el);
+    }
+    return el;
+  }
+
+  // soft=true → solo marca aria; no pinta ni muestra mensaje mientras escribe
+  function fail(input, message, soft) {
+    var el = getErrorEl(input);
+    if (soft) {
+      input.setAttribute('aria-invalid', 'true');
+      return false;
+    }
+    el.textContent = message;
+    el.style.display = 'block';
     input.style.borderColor = CONFIG.errorColor;
-    input.style.backgroundColor = 'rgba(229, 62, 62, 0.03)';
-    
-    // Accesibilidad
+    input.style.backgroundColor = 'rgba(229, 62, 62, 0.04)';
     input.setAttribute('aria-invalid', 'true');
-    input.setAttribute('aria-describedby', errorContainer.id);
+    input.setAttribute('aria-describedby', el.id);
+    return false;
   }
 
-  function clearError(input, errorContainer) {
-    errorContainer.style.display = 'none';
-    errorContainer.textContent = '';
-    
-    // Restaurar estilos
+  function clearError(input) {
+    var id = (input.id || 'field') + '-error';
+    var el = document.getElementById(id);
+    if (el) {
+      el.style.display = 'none';
+      el.textContent = '';
+    }
     input.style.borderColor = '';
     input.style.backgroundColor = '';
-    
     input.removeAttribute('aria-invalid');
     input.removeAttribute('aria-describedby');
   }
 
   // =========================================================================
-  // MANEJO DEL ENVÍO DEL FORMULARIO
+  // API PÚBLICA
   // =========================================================================
-  function handleFormSubmit(e, form, nameInput, whatsappInput) {
-    // Validar antes de permitir envío
-    const isNameValid = validateName(nameInput);
-    const isWhatsappValid = validateWhatsapp(whatsappInput);
-
-    if (!isNameValid || !isWhatsappValid) {
-      e.preventDefault();
-      
-      // Scroll hasta el primer error
-      const firstError = form.querySelector('[aria-invalid="true"]');
-      if (firstError) {
-        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        firstError.focus();
-      }
-      
-      return false;
-    }
-
-    // Si hay número internacional, usarlo para el envío
-    const itiWrapper = document.getElementById('iti-wrapper');
-    if (itiWrapper && whatsappInput.dataset.internationalFormat) {
-      whatsappInput.value = whatsappInput.dataset.internationalFormat;
-    }
-
-    // Permitir envío del formulario
-    return true;
-  }
+  window.getNormalizedWhatsapp = function () {
+    var input = document.getElementById('whatsapp');
+    return input ? toE164(input.value) : '';
+  };
 
   // =========================================================================
-  // INICIALIZAR AL CARGAR EL DOM
+  // ARRANQUE
   // =========================================================================
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeFormValidation);
   } else {
     initializeFormValidation();
   }
-
-  // Exponer función global para reinicializar si es necesario
-  window.reinitializeFormValidation = initializeFormValidation;
 
 })();
