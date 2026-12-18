@@ -4,6 +4,43 @@
 import { Resend } from 'resend';
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Sanitización de entradas: escapa TODO el HTML para prevenir XSS.
+// Convierte cualquier valor (string, número, objeto, null) a texto seguro.
+const escapeHtml = (value) => {
+  if (value === null || value === undefined) return '';
+  if (typeof value !== 'string') {
+    if (typeof value === 'object') {
+      try {
+        return escapeHtml(JSON.stringify(value));
+      } catch {
+        return '';
+      }
+    }
+    return escapeHtml(String(value));
+  }
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/`/g, '&#96;');
+};
+
+// Escapa recursivamente todos los valores de un objeto/array (para el volcado JSON).
+const escapeDeep = (value) => {
+  if (value === null || value === undefined) return value;
+  if (Array.isArray(value)) return value.map(escapeDeep);
+  if (typeof value === 'object') {
+    const out = {};
+    for (const key of Object.keys(value)) {
+      out[escapeHtml(key)] = escapeDeep(value[key]);
+    }
+    return out;
+  }
+  return typeof value === 'string' ? escapeHtml(value) : value;
+};
+
 export const handler = async (event) => {
   const headers = { "Content-Type": "application/json; charset=utf-8" };
   
@@ -12,12 +49,26 @@ export const handler = async (event) => {
   }
 
   try {
-    const payload = JSON.parse(event.body);
-    const { name, email, whatsapp, product, answers } = payload;
+    const payload = JSON.parse(event.body) || {};
+
+    const raw = {
+      name: payload.name,
+      email: payload.email,
+      whatsapp: payload.whatsapp,
+      product: payload.product,
+    };
+
+    // Todos los campos se escapan antes de procesarse o enviarse por correo.
+    const name = escapeHtml(raw.name).trim();
+    const email = escapeHtml(raw.email).trim();
+    const whatsapp = escapeHtml(raw.whatsapp).trim();
+    const product = escapeHtml(raw.product).trim();
 
     if (!name || !email) {
       return { statusCode: 400, headers, body: JSON.stringify({ message: 'Faltan datos básicos.' }) };
     }
+
+    const { answers } = payload;
 
     // =========================================================================
     // ZONA DE CONFIGURACIÓN DE CURSO (ACTUALIZA AL ABRIR NUEVO GRUPO)
@@ -66,15 +117,18 @@ export const handler = async (event) => {
         </tbody>
       </table>
     `;
-    const mentoriaAnswers = answers || {
-      objetivo: payload.objetivo || '',
-      metodos: payload.metodos || payload.metodos_previos || '',
-      disposicion: payload.disposicion || '',
-      consciencia: payload.consciencia || payload.consciencia_inversion || ''
+
+    const answersSource = (answers && typeof answers === 'object') ? answers : {};
+    const mentoriaAnswers = {
+      objetivo: escapeHtml(answersSource.objetivo || payload.objetivo || ''),
+      metodos: escapeHtml(answersSource.metodos || payload.metodos || payload.metodos_previos || ''),
+      disposicion: escapeHtml(answersSource.disposicion || payload.disposicion || ''),
+      consciencia: escapeHtml(answersSource.consciencia || payload.consciencia || payload.consciencia_inversion || '')
     };
     const hasMentoriaData = Boolean(
       mentoriaAnswers.objetivo || mentoriaAnswers.metodos || mentoriaAnswers.disposicion || mentoriaAnswers.consciencia
     );
+    const payloadSeguro = escapeDeep(payload);
     const mentoriaExtra = hasMentoriaData ? `
       <div style="margin-top:24px;padding:16px;border:1px solid #ddd;border-radius:8px;">
         <h3 style="margin-top:0;">Respuestas de Mentoría</h3>
@@ -83,7 +137,7 @@ export const handler = async (event) => {
         <p><strong>Disposición:</strong> ${mentoriaAnswers.disposicion || "N/A"}</p>
         <p><strong>Consciencia inversión:</strong> ${mentoriaAnswers.consciencia || "N/A"}</p>
         <p><strong>Payload JSON:</strong></p>
-        <pre style="white-space:pre-wrap;background:#f7f7f7;padding:10px;border-radius:6px;">${JSON.stringify(payload, null, 2)}</pre>
+        <pre style="white-space:pre-wrap;background:#f7f7f7;padding:10px;border-radius:6px;">${escapeHtml(JSON.stringify(payloadSeguro, null, 2))}</pre>
       </div>
     ` : "";
 
