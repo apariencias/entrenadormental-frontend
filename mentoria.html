@@ -519,29 +519,34 @@
 
                     <!-- FORMULARIO — Conectado a send-contact.js (sin Stripe) -->
                     <form id="mentoria-application-form" class="application-form">
-                        <!-- Campos del formulario según especificación -->
+                                                <!-- Campos del formulario según especificación -->
                         <div class="form-group">
-                            <label>1. Nombre completo</label>
+                            <label for="name">1. Nombre completo</label>
                             <input type="text" id="name" name="name" required autocomplete="name" placeholder="Tu nombre completo" minlength="3" maxlength="50" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+">
                         </div>
 
-                                                <div class="form-group">
-                            <label>2. WhatsApp (con clave de país)</label>
+                        <div class="form-group">
+                            <label for="email">2. Correo Electrónico</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@correo.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">3. WhatsApp (con clave de país)</label>
                             <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" maxlength="18" placeholder="+52 55 1234 5678" inputmode="tel">
                         </div>
 
                         <div class="form-group">
-                            <label>3. Describe específicamente el objetivo que deseas alcanzar mediante este acompañamiento privado.</label>
+                            <label>4. Describe específicamente el objetivo que deseas alcanzar mediante este acompañamiento privado.</label>
                             <textarea name="objetivo" placeholder="Sé precisa. La claridad de tu objetivo determina la precisión de la intervención." required></textarea>
                         </div>
 
                         <div class="form-group">
-                            <label>4. ¿Qué métodos has intentado antes y por qué consideras que no han generado la transformación permanente?</label>
+                            <label>5. ¿Qué métodos has intentado antes y por qué consideras que no han generado la transformación permanente?</label>
                             <textarea name="metodos_previos" placeholder="Terapias, cursos, lecturas... Queremos entender tu punto de partida." required></textarea>
                         </div>
 
                         <div class="form-group">
-                            <label>5. En una escala del 1 al 10, ¿cuál es tu disposición actual para abandonar tu identidad antigua y adoptar una nueva configuración mental?</label>
+                            <label>6. En una escala del 1 al 10, ¿cuál es tu disposición actual para abandonar tu identidad antigua y adoptar una nueva configuración mental?</label>
                             <select name="disposicion" required>
                                 <option value="" disabled selected>Selecciona un número</option>
                                 <option value="10">10 — Compromiso total</option>
@@ -558,7 +563,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>6. ¿Eres consciente de que este es un entrenamiento de alto nivel que requiere una inversión profunda de tiempo, energía y recursos?</label>
+                            <label>7. ¿Eres consciente de que este es un entrenamiento de alto nivel que requiere una inversión profunda de tiempo, energía y recursos?</label>
                             <select name="consciencia_inversion" required>
                                 <option value="" disabled selected>Selecciona una opción</option>
                                 <option value="Sí, completamente">Sí, completamente</option>
