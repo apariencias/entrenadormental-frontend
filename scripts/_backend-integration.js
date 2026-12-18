@@ -61,6 +61,16 @@ const ev = (obj) => ({ httpMethod: 'POST', body: JSON.stringify(obj), headers: {
   r = await checkout.handler(ev({ customerName: 'Ana', customerEmail: 'a@b.com', customerWhatsapp: '+525512345678', productName: 'Fantasma' }));
   check('Producto invalido -> 400', r.statusCode === 400, 'code=' + r.statusCode);
 
+  // productName tolerante a acentos y mayúsculas/minúsculas
+  for (const pn of ['La Calma de Mama', 'La Calma de Mamá', 'LA CALMA DE MAMÁ']) {
+    capturedStripe = null;
+    r = await checkout.handler(ev({ customerName: 'Ana', customerEmail: 'a@b.com', customerWhatsapp: '+525512345678', productName: pn }));
+    check(`Producto "${pn}" -> 200`, r.statusCode === 200, 'code=' + r.statusCode);
+    check(`"${pn}" usa price de La Calma`, capturedStripe && capturedStripe.line_items[0].price === process.env.STRIPE_PRICE_ID_CALMA);
+    check(`"${pn}" normaliza productName en metadata`, capturedStripe && capturedStripe.metadata.productName === 'La Calma de Mamá', JSON.stringify(capturedStripe && capturedStripe.metadata.productName));
+    check(`"${pn}" genera cancel_url con slug`, capturedStripe && capturedStripe.cancel_url.includes('/la-calma-de-mama.html'), capturedStripe && capturedStripe.cancel_url);
+  }
+
   const sendContact = await import('file://' + path.resolve('netlify/functions/send-contact.js').replace(/\\/g, '/'));
   console.log('\n=== send-contact.js ===');
 

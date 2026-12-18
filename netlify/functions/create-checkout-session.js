@@ -21,6 +21,26 @@ const PRODUCT_SLUG_MAP = {
     "La Calma de Mamá": "la-calma-de-mama",
     "Sintoniza a tu Pareja Ideal": "pareja-ideal",
 };
+
+// Normaliza un nombre de producto para compararlo de forma tolerante:
+// ignora acentos y mayúsculas/minúsculas y colapsa espacios.
+// "La Calma de Mama" === "la calma de mamá" === "LA CALMA DE MAMÁ"
+function normalizeProductName(value) {
+    return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+// Índices de búsqueda con claves normalizadas (se calculan una sola vez)
+const PRICE_BY_NORMALIZED = Object.fromEntries(
+    Object.entries(PRODUCT_PRICE_MAP).map(([key, priceId]) => [normalizeProductName(key), priceId])
+);
+const SLUG_BY_NORMALIZED = Object.fromEntries(
+    Object.entries(PRODUCT_SLUG_MAP).map(([key, slug]) => [normalizeProductName(key), slug])
+);
 // =============================================================================
 
 function jsonResponse(statusCode, payload) {
@@ -73,13 +93,20 @@ exports.handler = async (event) => {
     // =========================================================================
     // SELECCIÓN DINÁMICA DEL PRICE ID SEGÚN EL PRODUCTO
     // =========================================================================
-    const productName = typeof body.productName === "string" ? body.productName.trim() : "La Calma de Mamá";
-    
-    const priceId = PRODUCT_PRICE_MAP[productName];
+        const productName = typeof body.productName === "string" ? body.productName.trim() : "La Calma de Mamá";
+    const normalizedProduct = normalizeProductName(productName);
+
+    const priceId = PRICE_BY_NORMALIZED[normalizedProduct];
     if (!priceId) {
         console.error(`Producto no configurado: ${productName}`);
         return jsonResponse(400, { error: `El producto "${productName}" no está disponible para pago.` });
     }
+
+    // Nombre canónico del producto (para metadata y slug), tal como está configurado
+    const canonicalProductName =
+        Object.keys(PRODUCT_PRICE_MAP).find(
+            (key) => normalizeProductName(key) === normalizedProduct
+        ) || productName;
 
     // =========================================================================
     // CONFIGURACIÓN DE URLS
@@ -104,8 +131,9 @@ exports.handler = async (event) => {
     // Stripe añade {CHECKOUT_SESSION_ID}; success.html verifica el pago server-side
     // y entrega la bienvenida. Nada sensible viaja en la URL.
 
-    // CANCEL_URL: usamos el slug mapeado o generamos uno limpio como fallback
-    const productSlug = PRODUCT_SLUG_MAP[productName] || productName
+        // CANCEL_URL: usamos el slug mapeado (búsqueda tolerante a acentos/mayúsculas)
+    // o generamos uno limpio como fallback
+    const productSlug = SLUG_BY_NORMALIZED[normalizedProduct] || canonicalProductName
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -120,9 +148,9 @@ exports.handler = async (event) => {
     try {
         const metadata = {
             customerName: String(customerName),
-            customerEmail: String(customerEmail),
+                        customerEmail: String(customerEmail),
             customerWhatsapp: String(customerWhatsapp),
-            productName: String(productName),
+            productName: String(canonicalProductName),
         };
 
         const session = await stripe.checkout.sessions.create({
