@@ -1,8 +1,119 @@
 [build]
   # La clave NO va en el repo: Netlify expone las variables en el entorno de build.
   command = "npm run build"
+  # OJO: publish = "." sirve TODO el repo. Las exclusiones de abajo son obligatorias.
   publish = "."
   functions = "netlify/functions"
+
+# ─────────────────────────────────────────────────────────────
+# EXCLUSIONES DE PUBLICACIÓN (publish = "." publica la raíz)
+# Todo lo listado aquí devuelve 404 y deja de ser accesible por HTTP.
+# Las funciones de netlify/functions NO se ven afectadas: se
+# compilan aparte y se sirven en /.netlify/functions/*.
+# force = true es obligatorio para que el rewrite gane al archivo real.
+# ─────────────────────────────────────────────────────────────
+
+# Variables de entorno — jamás deben ser accesibles por HTTP
+[[redirects]]
+  from = "/.env"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.*"
+  to = "/"
+  status = 404
+  force = true
+
+# Dependencias y control de versiones
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.git/*"
+  to = "/"
+  status = 404
+  force = true
+
+# Código de backend: las funciones se sirven solo por /.netlify/functions/*
+[[redirects]]
+  from = "/netlify/*"
+  to = "/"
+  status = 404
+  force = true
+
+# Scripts de build/mantenimiento y tests (no son activos del sitio)
+[[redirects]]
+  from = "/scripts/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/inject-scripts.sh"
+  to = "/"
+  status = 404
+  force = true
+
+# Manifiestos y lockfiles: exponen tu árbol de dependencias
+[[redirects]]
+  from = "/package.json"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/"
+  status = 404
+  force = true
+
+# Documentación interna, configuración y respaldos
+[[redirects]]
+  from = "/*.md"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.cursorignore"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.editorconfig"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.netlify/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.backup-calibracion/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.continue/*"
+  to = "/"
+  status = 404
+  force = true
 
 [build.environment]
   # Le dice al escáner de secretos de Netlify que ignore estas variables.
@@ -46,3 +157,6 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"

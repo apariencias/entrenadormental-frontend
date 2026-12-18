@@ -7,12 +7,16 @@ node_modules/
 /dist
 /build
 
-# Environment variables
+# Environment variables — cualquier variante de .env
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+
+# Credenciales y certificados
+*.pem
+*.key
+*.p12
+.netrc
 
 # Cache
 .cache/
@@ -32,3 +36,12 @@ Thumbs.db
 
 # Respaldos locales de calibracion
 .backup-calibracion/
+.backup*/
+*.bak
+*.orig
+*.backup
+
+# Lockfiles de otros gestores (evita exponer arbol de dependencias)
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
